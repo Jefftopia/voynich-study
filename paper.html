@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>How was the Voynich text made? — The Voynich text, tested</title>
+<meta name="description" content="A statistical study of the Voynich manuscript&#39;s text that asks what kind of process could have written it. Generators, ciphers and natural-language texts are scored against the same fourteen findings, with registered tests, independent recounts and planted-effect controls.">
+<meta name="keywords" content="Voynich manuscript, Beinecke MS 408, text generation, verbose cipher, learning curve, registered analysis, computational palaeography">
+<meta name="citation_title" content="How was the Voynich text made?">
+<meta name="citation_author" content="Jefftopia">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_pdf_url" content="https://jefftopia.github.io/voynich-study/paper.pdf">
+<meta name="citation_language" content="en">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="bar">
+<a class="site-title" href="index.html">The Voynich text, tested</a>
+<nav aria-label="Primary">
+<ul>
+<li><a href="index.html">Summary</a></li>
+<li><a href="paper.html" aria-current="page">Paper</a></li>
+<li><a href="stages.html">All tests</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<header class="article-head">
+<h1>How was the Voynich text made?</h1>
+<p class="subtitle">Tests of generators, ciphers and natural language against the structure of its words, lines, pages and sheets</p>
+<p class="byline"><span class="author">Jefftopia</span><br>Independent researcher</p>
+<p class="dateline">7 December 2026 &middot; Draft 1</p>
+<p class="pdf-link"><a href="paper.pdf" download>Download the paper as PDF (22 pages)</a></p>
+<div class="note status" role="note">Draft 1, not peer reviewed. The analyses and this text were produced by AI models directed by the author, on a single manuscript. The reference list has not been checked against the sources.</div>
+</header>
+<nav class="toc" aria-label="Contents">
+<p class="toc-title">Contents</p>
+<ol>
+<li><a href="#abstract">Abstract</a>
+</li>
+<li><a href="#1-introduction">1 Introduction</a>
+</li>
+<li><a href="#methods">2 Materials and methods</a>
+<ol>
+<li><a href="#21-the-text">2.1 The text</a></li>
+<li><a href="#22-comparison-texts-and-images">2.2 Comparison texts and images</a></li>
+<li><a href="#23-fitting-pages-and-held-out-pages">2.3 Fitting pages and held-out pages</a></li>
+<li><a href="#24-registration-recounting-and-planted-effects">2.4 Registration, recounting and planted effects</a></li>
+<li><a href="#25-measures">2.5 Measures</a></li>
+<li><a href="#26-makers">2.6 Makers</a></li>
+<li><a href="#27-how-the-work-was-carried-out">2.7 How the work was carried out</a></li>
+</ol>
+</li>
+<li><a href="#3-results">3 Results</a>
+<ol>
+<li><a href="#31-decipherment-attempts-fail-where-controls-succeed">3.1 Decipherment attempts fail where controls succeed</a></li>
+<li><a href="#32-the-line-is-a-unit">3.2 The line is a unit</a></li>
+<li><a href="#33-forms-recur-words-mostly-do-not">3.3 Forms recur; words mostly do not</a></li>
+<li><a href="#34-page-leaf-and-sheet">3.4 Page, leaf and sheet</a></li>
+<li><a href="#35-the-two-languages">3.5 The two languages</a></li>
+<li><a href="#36-drawings-and-labels">3.6 Drawings and labels</a></li>
+<li><a href="#37-how-much-each-kind-of-context-tells">3.7 How much each kind of context tells</a></li>
+<li><a href="#38-published-generators">3.8 Published generators</a></li>
+<li><a href="#39-the-studys-generators">3.9 The study’s generators</a></li>
+<li><a href="#310-the-learning-curve">3.10 The learning curve</a></li>
+<li><a href="#311-ciphers-of-running-text">3.11 Ciphers of running text</a></li>
+<li><a href="#312-the-tie-between-neighbouring-words">3.12 The tie between neighbouring words</a></li>
+<li><a href="#313-could-a-hand-have-worked-the-generator">3.13 Could a hand have worked the generator?</a></li>
+<li><a href="#314-all-makers-against-all-findings">3.14 All makers against all findings</a></li>
+</ol>
+</li>
+<li><a href="#4-discussion">4 Discussion</a>
+<ol>
+<li><a href="#41-what-the-evidence-supports">4.1 What the evidence supports</a></li>
+<li><a href="#42-what-the-evidence-does-not-support">4.2 What the evidence does not support</a></li>
+<li><a href="#43-the-judged-probabilities">4.3 The judged probabilities</a></li>
+<li><a href="#44-what-would-change-the-judgement">4.4 What would change the judgement</a></li>
+</ol>
+</li>
+<li><a href="#limits">5 Limits</a>
+</li>
+<li><a href="#data-and-code">Data and code</a>
+</li>
+<li><a href="#use-of-ai">Use of AI</a>
+</li>
+<li><a href="#references">References</a>
+</li>
+</ol>
+</nav>
+<section class="abstract" aria-labelledby="abstract">
+<h2 id="abstract">Abstract</h2>
+<p>The text of the Voynich manuscript (Beinecke MS 408) has no accepted reading, and three kinds of explanation remain in play: a natural language in an unknown script, a cipher of a real text, and a text without a message made by a procedure. This study does not attempt a reading. It asks which kind of process reproduces the measured structure of the text, from the glyphs of a word to the two leaves of a folded sheet. Each explanation is stated as a <em>maker</em>, a procedure that writes a book, and all makers are scored against the same fourteen findings. From the fifty-sixth test onward, the question, a forecast and the rule for reading each measure were fixed before the run; results were recounted with separate code; and a test reporting an absence first had to detect a planted effect.</p>
+<p>Six results carry the argument. (1) The line is a unit of composition: the dependence between neighbouring words is 0.197 bits inside a line and 0.003 bits across a line break, and line edges are marked several times more strongly than in Latin prose manuscripts. (2) Word forms recur on a page but words do not: words written exactly twice share a page 72 times in 1,005, against 57 expected and 234 to 295 in generators that copy. (3) On unseen sheets, a learner that knows two-glyph spelling habits stays ahead of one that also remembers whole words at every amount of text read (by 0.50 bits per word at full size, standard error 0.03), whereas whole-word memory leads by 1.7 to 4.1 bits per word in Latin, Italian and English texts. (4) Three published generators match 10 to 15 of 49 measures. (5) None of 18,000 verbose ciphers of running text reproduces the learning curve, and those nearest to it carry only 1.5 to 2.25 plaintext letters per written word. (6) A table-based generator with a page-level bias shows every finding in kind, and the learning curve in size after one repair, but it needs 13,831 table entries and loses its signature when cut to a size that fits a sheet.</p>
+<p>The study judges a rule-bound procedure without a message to be the most probable account (about 78%), with a verbose cipher at about 7%, a natural language at about 5% and something not yet imagined at about 10%. These are judgements, not estimates. The study has one manuscript, was carried out by AI models under one person’s direction, and contains many findings made after looking at the data.</p>
+</section>
+<h2 id="1-introduction">1 Introduction</h2>
+<p>The Voynich manuscript (New Haven, Beinecke Rare Book and Manuscript Library, MS 408) is an illustrated codex whose parchment has been radiocarbon dated to between 1404 and 1438 [<a class="cite" href="#ref-1">1</a>]. Its text, about 38,000 words in a script found nowhere else, has no accepted reading [<a class="cite" href="#ref-2">2</a>]. Its pages carry drawings of plants, star and zodiac diagrams, bathing figures and jars, and the book closes with a section of short paragraphs without drawings.</p>
+<p>Explanations of the text fall into three kinds. The first holds that it is a natural language written in an unknown script, and points to the statistics of its words and to the way words gather by section [<a class="cite" href="#ref-3">3</a>–<a class="cite" href="#ref-5">5</a>]. The second holds that it is a cipher of a real text, most plausibly a verbose one in which a short stretch of plaintext becomes a whole written word [<a class="cite" href="#ref-2">2</a>]. A recent construction, the Naibbe cipher, shows that such a cipher can turn Latin or Italian into words that look like the manuscript’s [<a class="cite" href="#ref-6">6</a>]. The third holds that the text carries no message and was produced by a procedure: by moving a card with holes over a table of word parts [<a class="cite" href="#ref-7">7</a>], or by copying earlier words with small changes [<a class="cite" href="#ref-8">8</a>, <a class="cite" href="#ref-9">9</a>]. A related proposal, that people writing freely without meaning produce text of this kind, has also been tested against the manuscript [<a class="cite" href="#ref-10">10</a>].</p>
+<p>Some structure has long been known. Words follow a strict order of parts [<a class="cite" href="#ref-11">11</a>, <a class="cite" href="#ref-12">12</a>]. The text comes in two statistical varieties, Currier’s languages A and B, and Currier also observed that the line behaves as a unit [<a class="cite" href="#ref-13">13</a>]. Five scribes have been distinguished on palaeographic grounds [<a class="cite" href="#ref-14">14</a>].</p>
+<p>This study does not attempt a reading. It asks what kind of process could have written the text. It differs from earlier work in procedure more than in tools.</p>
+<ol>
+<li>An explanation counts only once it has been stated as a <em>maker</em>: a procedure someone could carry out that writes a book. A maker can be run and its books measured.</li>
+<li>All makers face the same findings, measured the same way on books of the same size. The outcome for each maker and each finding is kept in one table (<a class="xref" href="#tab-5">Table 5</a>).</li>
+<li>A test that reports an absence must first detect a planted effect of stated size in a made-up text.</li>
+<li>Failures are kept. The study’s ledger records every result later narrowed or withdrawn and every mistake found in its own method, and a <a href="stages.html">companion page</a> lists all tests.</li>
+</ol>
+<p>The study was carried out by AI models directed by one person (see <a href="#use-of-ai">Use of AI</a>). Its results should be read with that in mind, and with the further limits set out in <a href="#limits">Section 5</a>.</p>
+<h2 id="methods">2 Materials and methods</h2>
+<h3 id="21-the-text">2.1 The text</h3>
+<p>The main source is the ZL transliteration of Zandbergen and Landini in the EVA alphabet (file ZL3b-n, version 3b of 13 May 2025) [<a class="cite" href="#ref-15">15</a>]. A second transliteration in a different alphabet with one symbol for each glyph (GC2a-n, the v101 alphabet) served as a check on findings that might depend on how glyphs are split. After words with uncertain readings or rare symbols were removed, the ZL file gives 38,619 words and 7,999 different words on 5,385 lines, which is 98.96% of its raw words. The GC file gives 40,119 words and 9,436 different words. Where the transliteration offers alternative readings, the first was taken (814 cases). A break in a line caused by a drawing was treated as a word boundary. Later tests treat the strokes written ch, sh, ckh, cth, cph and cfh as single glyphs. The earliest tests used a coarser alphabet that also merged runs of i and of e.</p>
+<p>Each page’s language (A or B), scribe, section, quire and sheet were taken from the page headers of the transliteration file. Most tests use the 197 pages of running text. The 26 pages of zodiac, astronomical and cosmological diagrams, all by one scribe, were kept out of the generators and studied separately. The later tests work on 172 pages in five groups defined by scribe, language and section: plant pages in language A (95 pages), jar pages in A (16), plant pages in B (20), bathing pages in B (19) and the closing section in B (22). The ordinary lines of these 172 pages hold 29,061 words.</p>
+<p>A <em>sheet</em> here is one folded piece of parchment (a bifolium). It gives two leaves and four pages. A <em>quire</em> is a gathering of nested sheets.</p>
+<h3 id="22-comparison-texts-and-images">2.2 Comparison texts and images</h3>
+<p>Comparison texts were samples of Latin prose (Pliny and Caesar, 34,390 words) and Italian verse (Dante, 37,800 words), English prose (Culpeper’s herbal), Latin recipe collections (351 recipes), and transcriptions of medieval manuscripts: 14 Latin prose manuscripts, 7 chronicles, verse, and a Paris tax roll of 277 entries. Arabic, Hebrew and Hindi texts were used for one comparison. Public scans of the manuscript’s pages were used to align words with their place on the page, with the Kraken recogniser [<a class="cite" href="#ref-17">17</a>], and to compare drawings, both by blind coding and with the DINOv2 vision model [<a class="cite" href="#ref-16">16</a>].</p>
+<h3 id="23-fitting-pages-and-held-out-pages">2.3 Fitting pages and held-out pages</h3>
+<p>Generators were fitted on 119 pages and scored on 78 others. The split was made by sheet, dealt alternately, so that the leaves of one sheet stay together.</p>
+<p>“Held out” has a narrow meaning here. No generator, rule or tolerance was fitted on the 78 pages. They were not unseen: they were scored at several points in the study, the tolerances of the 49 measures and the list of words use the whole book, and the record itself notes that the held-out pages had been examined three times. The earlier generator tests used other splits, one of them with 52 held-out pages.</p>
+<p>Within a test, uncertainty was estimated by redrawing sheets with replacement (2,000 redraws in the later tests), and models that needed training were cross-fitted on five folds of sheets.</p>
+<h3 id="24-registration-recounting-and-planted-effects">2.4 Registration, recounting and planted effects</h3>
+<p>From test 56 onward each test has a registry file written before the run. It states the question, a forecast, the measures, the rule for reading each measure and what would count as each outcome. Later registries carry a time stamp and a hash of their text. Changes after that point are listed as departures. After the run the registry gains a section on what happened and a section headed “what I got wrong”. There are 105 such files, and seven more for side analyses and reviews. The tests before 56 have none, and many of their results are marked in the ledger as found after the fact.</p>
+<p>A result with a claim was recounted by a second worker with separate code. The record lists the exceptions.</p>
+<p>Reading rules were first run on made-up books of known make. In the test for a rule joining a word to two neighbours, for example, a rule was planted in made-up books at several strengths. The smallest share of words at which a measure caught it in 16 books of 20 became that measure’s floor, and “not shown” was read only down to that floor. A test that fails its own check (there, one that missed the rule even when every word carried it) is recorded as void and reports nothing. Several tests ended that way.</p>
+<p>The ledger holds 82 findings marked firm, 303 further rows (mostly tests that found nothing, results later withdrawn, and leads), and 103 entries on the study’s own mistakes.</p>
+<h3 id="25-measures">2.5 Measures</h3>
+<p><strong>Bits saved on unseen sheets.</strong> A small sequence model is trained on part of a text and prices the glyphs of sheets it has not seen, with and without one source of context: the word’s place in its line, the word before, or the page’s group. The difference is what that context tells, in bits per glyph.</p>
+<p><strong>The card of 49 measures.</strong> A fixed list of 49 statistics of a book, with a shorter list of 17 counts, was set up in the study’s earlier tests. A maker matches one of the 49 measures when its books come as close to the manuscript’s value as a tolerance allows, and the tolerance is set from the gap between the manuscript’s own two halves. It matches one of the 17 counts when the manuscript’s value lies within 2.5 standard deviations of the maker’s books, or within a set tolerance where that is wider. The record notes that a count of measures matched cannot show a gain of two with fewer than 150 books per maker, so small differences on the card mean little.</p>
+<p><strong>Told-apart score.</strong> A classifier is trained to tell a maker’s pages from real ones. A score of 0.5 is chance and 1 is perfect separation. Two detectors were used, a linear one and the detector built for an earlier test.</p>
+<p><strong>The learning curve.</strong> Two counting learners price each glyph of a word from the glyphs before it in that word, with interpolated back-off to shorter contexts. One sees at most the last two glyphs. The other sees up to eight, which is the whole word so far for nearly every word. The sheets are split into five folds. The pages of four folds are put in a random order, ten times, and the learner reads the first share f of their words, for f = 1/16, 1/8, 1/4, 1/2 and 1. L<sub>K</sub>(f) is the mean price in bits per word of the words on the unseen sheets under the learner with context K. The measure is</p>
+<p>D(f) = L<sub>2</sub>(f) − L<sub>8</sub>(f),</p>
+<p>the worth of remembering whole words beyond two-glyph habits. When D is negative, longer contexts predict unseen words worse than two-glyph habits do. A maker’s books are compared with the manuscript through T = (S − m) / (s √(1 + 1/n)), where S is the manuscript’s value and m and s are the mean and standard deviation over the maker’s n books. Inside two standard errors on Student’s t the maker “gives” the value, between two and three it “leans”, and beyond three it “cannot”. With 14 books the lines fall at 2.21 and 3.69.</p>
+<p><strong>The tie between neighbouring words.</strong> This is the mean saving, in bits per word, when a learner pricing a word is also shown the last K symbols of the word before. It is measured on words inside a line (not first or last in the line and not in a paragraph’s opening line), and separately across a line break.</p>
+<p><strong>Rare words on a page.</strong> Of the words written exactly twice within a group of pages, this is the share whose two copies stand on one page.</p>
+<h3 id="26-makers">2.6 Makers</h3>
+<p><a class="xref" href="#tab-1">Table 1</a> lists the makers. The three published proposals were rebuilt from their authors’ descriptions, and the rebuilding is a source of error: Rugg, for one, published no table, so the table used here is the study’s.</p>
+<figure class="table" id="tab-1">
+<figcaption id="tab-1-cap"><strong>Table 1.</strong> The makers compared. “As built” always refers to the version described here; a repaired version is a new maker and must face every finding again.</figcaption>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="tab-1-cap">
+<table style="--cols:3">
+<thead>
+<tr>
+<th style="text-align:left">Maker</th>
+<th style="text-align:left">How it writes a book</th>
+<th style="text-align:left">Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Generator A</td>
+<td style="text-align:left">Words are spelled from tables of word pieces, one set for each language. Each page has a <em>lean</em>, a bias among families of word features that it shares in part with its leaf, sheet and quire. Rules mark the first and last word of a line. No message</td>
+<td style="text-align:left">This study</td>
+</tr>
+<tr>
+<td style="text-align:left">Generator A3</td>
+<td style="text-align:left">Generator A with a spelling table that looks three glyphs back</td>
+<td style="text-align:left">This study</td>
+</tr>
+<tr>
+<td style="text-align:left">Copy and alter</td>
+<td style="text-align:left">Each word is copied from a nearby earlier word and changed</td>
+<td style="text-align:left">Timm and Schinner [<a class="cite" href="#ref-9">9</a>]</td>
+</tr>
+<tr>
+<td style="text-align:left">Table and grille</td>
+<td style="text-align:left">Words are read off a table of word parts through a card with holes</td>
+<td style="text-align:left">Rugg [<a class="cite" href="#ref-7">7</a>]</td>
+</tr>
+<tr>
+<td style="text-align:left">Table cipher</td>
+<td style="text-align:left">Each letter or pair of letters of a real text becomes a word chosen from a table</td>
+<td style="text-align:left">Greshko [<a class="cite" href="#ref-6">6</a>]</td>
+</tr>
+<tr>
+<td style="text-align:left">Plain language</td>
+<td style="text-align:left">A real text, one sign for each letter</td>
+<td style="text-align:left">Latin, Italian and English texts</td>
+</tr>
+<tr>
+<td style="text-align:left">Two-neighbour formula</td>
+<td style="text-align:left">Each word is worked out from two neighbouring words together</td>
+<td style="text-align:left">After the Book of Soyga’s tables [<a class="cite" href="#ref-18">18</a>]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p>Generator A writes a word in steps. It draws an opening from a table that the page’s lean reweights line by line. It then spells fresh words from its tables until one has that opening, and does this twelve times. The first candidate stands unless the lean’s rule, which compares eleven features of two words, accepts a later one. On average it spells 309 fresh words for each word it writes.</p>
+<h3 id="27-how-the-work-was-carried-out">2.7 How the work was carried out</h3>
+<p>The analyses were planned, coded, run and written up by AI models, as described under <a href="#use-of-ai">Use of AI</a>. The author chose each next question, approved or refused each download of outside material, and set limits on scope and cost. The dated part of the record runs from 22 November to 7 December 2026.</p>
+<h2 id="3-results">3 Results</h2>
+<h3 id="31-decipherment-attempts-fail-where-controls-succeed">3.1 Decipherment attempts fail where controls succeed</h3>
+<p>The study’s first tests tried to read the text. A solver for simple and homophonic substitution, driven by a model of Latin letter sequences, was first run on Latin enciphered in the same way, where it recovered 99.9% and 100.0% of letters. On the manuscript its output matched a Latin dictionary for 2.7% to 4.4% of words of four letters or more, against 1.9% and 2.7% for two meaningless control texts. Reading the words as anagrams, or as Latin written without vowels, matched a dictionary far more often (55% to 61% and 64% to 78% of words), but so did a meaningless control text (39% and 61%), and the output was not readable Latin. Inverting the table of the Naibbe cipher [<a class="cite" href="#ref-6">6</a>] gave text no more like Latin than the manuscript’s lines in shuffled order (a Latin log-probability of −5.957 against −5.912 ± 0.016). A further approach, aligning graphs of word neighbours, failed to align even two Latin authors with each other, so it had no working control and shows nothing. These early tests were run by a different AI model from the rest of the study. They were audited later and not repeated.</p>
+<h3 id="32-the-line-is-a-unit">3.2 The line is a unit</h3>
+<p>Inside a line, a word tells about the next. In the study’s first measurement the link was 0.197 bits. Across a drawing that interrupts a line it was 0.024 bits, and across a line break 0.003 bits.</p>
+<p>The two words at the edges of a line are marked. On one yardstick of predictability, the first and last words of a line score 36.5% and 32.7%, against 9.0% and 6.6% for 14 Latin prose manuscripts measured the same way. After corrections made in review, the last word remains about four times as strongly marked as in prose and the first word about twice. The marking is concentrated on the two edge words. The second word scores 4.3% (interval 3.2 to 5.4) against a bar of 3% fixed in advance, which the record calls a borderline call, and the last but one scores 3.0%. A medieval tax list, by contrast, is marked at every place in the entry.</p>
+<p>Verse shares one of these properties. In Dante the link between words is also mostly lost at the line break (0.06 of it is kept, against 0.02 in the manuscript and 0.9 to 1.2 in copied Latin prose). The reset of the link therefore shows a text composed line by line. It does not by itself show a text without content.</p>
+<p>A line also avoids beginning with the same glyph as the line above: 9.6% of lines do so, where the same lines in shuffled order give 16.2% (7.7% against 13.6% in the second transliteration). The order of line openings learned on half the pages predicts the other half (+0.70, where chance gives −0.01).</p>
+<h3 id="33-forms-recur-words-mostly-do-not">3.3 Forms recur; words mostly do not</h3>
+<p>In a Latin recipe collection, a rare word on one line is 7.3 times as likely to be matched on the next line of its paragraph as on a far-apart line of the same page (interval 5.6 to 9.2). In the manuscript’s closing section the figure is 1.10 (0.68 to 1.68) for the same word, and 1.42 (1.23 to 1.63) when a word one glyph away also counts.</p>
+<p>Of the 1,005 words written exactly twice within a group of pages, 72 have both copies on one page. Placement that keeps each line’s word forms gives 57, and two generators that copy earlier words give 234 to 295. A page does have faint families of look-alike words (2,117 against 1,957 expected among 6,024 words written once). The record’s phrase for this is that forms come round again and words mostly do not.</p>
+<p>Pages also differ from one another more than their size explains. The unevenness of common words across pages is 1.58 times what size gives, against 1.10 to 1.25 for the study’s generators and 1.00 for a book drawn from the list of words alone. What sets a page apart is a bias in many small features of its words (23 of 32 features vary by page), and not a list of favoured words.</p>
+<h3 id="34-page-leaf-and-sheet">3.4 Page, leaf and sheet</h3>
+<p>No paragraph was found to run over a page break. Of 172 pages, 130 (76%) end on a short line, as paragraph ends do (70%), and the estimated share of page breaks with text running on is 0.01 (interval −0.03 to 0.05). A planted run-on at one page break in ten was detected in 16 of 20 trials. Nor is text squeezed to fit: on the 30 pages with enough measured word positions, the spacing of a page’s last three lines is 1.03 times that of the six above (interval 1.00 to 1.06). On the 37 pages that hold many paragraphs, in the closing section and the bathing quire, the first paragraph of a page is 1.34 times as long as the middle ones (1.07 to 1.63, p = 0.002).</p>
+<p>The two leaves of one sheet are more alike in word form than other leaves of their quire. Over 13 feature families and seven quires the excess is 43 per 1,000 pairs, above 99.5% of random re-pairings. In a second test, the other leaf of a sheet predicts a page better than other leaves of the quire by 0.0143 bits per glyph (interval 0.0091 to 0.0193, 145 pages). That test’s instrument detected a planted sheet effect in 14 of 14 trials, with one false alarm in 14. A later review found that a related result leans heavily on one quire, the closing section. The physical book has not confirmed that the sheet was the unit of work, and ink darkness is shared by a sheet’s leaves no more strongly than the grey of their parchment.</p>
+<h3 id="35-the-two-languages">3.5 The two languages</h3>
+<p>A page’s language is a matter of its tables of word pieces. Fitting separate tables for A and B lowers the cost of unseen words by 0.142 and 0.098 bits per word in the two directions of the split (standard errors 0.034 and 0.022), and languages dealt at random among sheets give nothing. The two languages share their ten families of words.</p>
+<p>The difference sits at the front of the word. The first glyph carries 0.227 and 0.242 bits of it, against at most 0.098 in twelve contrasts between known texts. In Arabic and Hebrew a change of subject puts 0.002 to 0.028 bits on the first letter, while a change of usage, dropping the article, puts 0.06 to 0.40 there. Generated books that differ only in their stock of words give 0.06 to 0.21. So the size is beyond what a change of subject gives and within reach of something like a prefixed particle. An earlier reading, that the two languages are two settings of one set of tables, was overturned in review and is withdrawn.</p>
+<h3 id="36-drawings-and-labels">3.6 Drawings and labels</h3>
+<p>No test tied what a page says to what is drawn on it, beyond the length of labels. Plant pages coded blind for the look of their drawings were no more alike in text than chance (12.5% of random pairings fell below the observed value). Likeness of drawings to a vision model did not go with likeness of text (r = +0.011). The registered form of that test was void, because its check on planted effects fell one text short, so the figure is a description and not a test result. Of 711 open analyses run on half the plant pages, the best gave r = −0.29 there and +0.02 on the other half. These tests could have seen only a strong tie. A tie in a third of the labels or fewer is untested.</p>
+<p>Labels are not names that the running text uses: 38 of 168 labels beside drawn roots occur in the plant pages, where 61 would be expected (p = 0.001). The labels of the zodiac diagrams count no days, mark no angle and follow none of seven medieval tables of degrees (the best reaches the 88th percentile). One plain tie was counted: on the jar pages, the words beside jars are longer than the words beside plant parts on the same pages, in both transliterations. Beyond length no difference was shown. One regularity was found after looking and is a lead only: the endings of zodiac labels change in one step between Cancer and Leo.</p>
+<h3 id="37-how-much-each-kind-of-context-tells">3.7 How much each kind of context tells</h3>
+<p>On unseen sheets, the form of the word itself (its earlier glyphs) saves 1.782 bits per glyph. The word’s place in its line saves 0.085 and the word before saves 0.066. Something held by the page saves about 0.060 more, which the model takes up only when it is told the page’s group. The review found that the group’s label by itself can be worth at most 0.005, so this is a property of the page and not the worth of a label. With word form, place, the word before, the line, the page and its group all in use, about 10.1 bits per word stay open.</p>
+<p>In that test the steps for the sheet and for order at a distance failed their checks and were not read. Section 3.4 gives the sheet from an instrument that passed its check. Order was measured separately: the order of earlier text helps by at most 0.0007 bits per glyph, where the same instrument finds 0.016 in Dante.</p>
+<h3 id="38-published-generators">3.8 Published generators</h3>
+<p><a class="xref" href="#tab-2">Table 2</a> gives the scores of the three published proposals on the study’s card, beside the study’s own generator.</p>
+<figure class="table" id="tab-2">
+<figcaption id="tab-2-cap"><strong>Table 2.</strong> Published proposals and the study’s generator on the same card: counts matched of 17 and measures matched of 49.</figcaption>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="tab-2-cap">
+<table style="--cols:3">
+<thead>
+<tr>
+<th style="text-align:left">Maker</th>
+<th style="text-align:right">Counts of 17</th>
+<th style="text-align:right">Measures of 49</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Copy and alter [<a class="cite" href="#ref-9">9</a>]</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td style="text-align:left">Table and grille [<a class="cite" href="#ref-7">7</a>]</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td style="text-align:left">Table cipher [<a class="cite" href="#ref-6">6</a>]</td>
+<td style="text-align:right">2 to 3</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td style="text-align:left">Generator A (this study)</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">39</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p>The failures are specific. Of words written twice, copy and alter puts both copies on one page about five times as often as the manuscript does (0.51 against 0.095 on that test’s pages), and table and grille about eight times as often (0.75). The table cipher keeps the manuscript’s rate (0.07 to 0.08) but has too few look-alike words on a page (0.24 to 0.29 against 0.40). Table and grille and the table cipher show no effect of a word’s place in the line and no link to the word before. The card was built by the study, so a high score for the study’s own generator is expected and is not evidence by itself. The comparison shows what the published proposals lack as described. It does not show that no version of them could do better.</p>
+<h3 id="39-the-studys-generators">3.9 The study’s generators</h3>
+<p>Generator A was built by hand over many tests. A second generator, made only of rules that can be stated in words, was fitted on the 119 pages to see how much of A could be written down. As first stated it matched 27 of 49 measures, against 38 for generator A in the same test. With a handful of plain rules added (among them the tall glyphs p and f on first lines, no i at a word’s edge, and fewer words that begin or end with e) it matched 39 of 49 on the 78 held-out pages, and the two detectors told its pages from real ones with scores of 0.703 and 0.814 (unrepaired: 34 of 49, 0.790 and 0.850). With tables by section and a rule for tall glyphs at the start of paragraphs it still matched 39, and the detector scores fell to 0.662 and 0.753.</p>
+<p>So a book can be written from stated rules that matches most measures on pages it was not fitted on, and a detector still tells its pages from real ones.</p>
+<h3 id="310-the-learning-curve">3.10 The learning curve</h3>
+<p><a class="xref" href="#fig-1">Figure 1</a> and <a class="xref" href="#tab-3">Table 3</a> give the learning curve. In the manuscript the two-glyph learner stays ahead of the whole-word learner at every amount read. D is −1.05 after 1/16 of the text (about 1,450 words) and −0.50 after all of it (about 23,250 words), with a standard error of 0.033 at full size. The share of words on unseen sheets that the learner has never met falls from 39.8% to 15.6%, much as in Dante (37.1% to 14.3%). New words arrive at a normal rate, yet knowing the old ones does not pay.</p>
+<p>In the three natural-language texts whole-word memory leads from the start, and at full size D is +1.73 (Dante), +3.70 (Culpeper) and +4.12 (Latin prose).</p>
+<figure id="fig-1">
+<img src="figures/fig1_learning_curve.svg" alt="Figure 1. The learning curve. D(f) is the worth of remembering whole words beyond two-glyph spelling habits, in bits per word on unseen sheets, after reading the share f of the text. The manuscript is in black with a band of one standard error. Coloured lines are the mean of each maker&#x27;s books. Natural-language texts lie above the top of the chart at +1.7 to +4.1.">
+<figcaption><strong>Figure 1.</strong> The learning curve. D(f) is the worth of remembering whole words beyond two-glyph spelling habits, in bits per word on unseen sheets, after reading the share f of the text. The manuscript is in black with a band of one standard error. Coloured lines are the mean of each maker's books. Natural-language texts lie above the top of the chart at +1.7 to +4.1.</figcaption>
+</figure>
+<figure class="table" id="tab-3">
+<figcaption id="tab-3-cap"><strong>Table 3.</strong> D(f) in bits per word. Manuscript values with standard errors; makers are means over their books.</figcaption>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="tab-3-cap">
+<table style="--cols:6">
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:right">f = 1/16</th>
+<th style="text-align:right">1/8</th>
+<th style="text-align:right">1/4</th>
+<th style="text-align:right">1/2</th>
+<th style="text-align:right">1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Manuscript</td>
+<td style="text-align:right">−1.050</td>
+<td style="text-align:right">−0.924</td>
+<td style="text-align:right">−0.779</td>
+<td style="text-align:right">−0.638</td>
+<td style="text-align:right">−0.500</td>
+</tr>
+<tr>
+<td style="text-align:left">(standard error)</td>
+<td style="text-align:right">0.051</td>
+<td style="text-align:right">0.049</td>
+<td style="text-align:right">0.044</td>
+<td style="text-align:right">0.039</td>
+<td style="text-align:right">0.033</td>
+</tr>
+<tr>
+<td style="text-align:left">Generator A</td>
+<td style="text-align:right">−1.129</td>
+<td style="text-align:right">−1.015</td>
+<td style="text-align:right">−0.883</td>
+<td style="text-align:right">−0.748</td>
+<td style="text-align:right">−0.613</td>
+</tr>
+<tr>
+<td style="text-align:left">Generator A3</td>
+<td style="text-align:right">−1.058</td>
+<td style="text-align:right">−0.936</td>
+<td style="text-align:right">−0.799</td>
+<td style="text-align:right">−0.658</td>
+<td style="text-align:right">−0.521</td>
+</tr>
+<tr>
+<td style="text-align:left">Copy and alter</td>
+<td style="text-align:right">−0.961</td>
+<td style="text-align:right">−0.746</td>
+<td style="text-align:right">−0.530</td>
+<td style="text-align:right">−0.327</td>
+<td style="text-align:right">−0.152</td>
+</tr>
+<tr>
+<td style="text-align:left">Table and grille</td>
+<td style="text-align:right">−2.013</td>
+<td style="text-align:right">−1.863</td>
+<td style="text-align:right">−1.653</td>
+<td style="text-align:right">−1.368</td>
+<td style="text-align:right">−1.048</td>
+</tr>
+<tr>
+<td style="text-align:left">Table cipher</td>
+<td style="text-align:right">−0.868</td>
+<td style="text-align:right">−0.647</td>
+<td style="text-align:right">−0.384</td>
+<td style="text-align:right">−0.121</td>
+<td style="text-align:right">+0.115</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p>Generator A gives the shape of the curve and misses its level (−0.613, T = 3.8). The review traced the miss to one step of spelling, a third glyph of context, and not to a stock of remembered words. With a three-glyph table, generator A3 reads −0.521 against −0.500. The repair is half a repair. Split by place in the line, A3 misses in both directions (inner words −0.41 against the manuscript’s −0.26, edge words −0.69 against −0.87), and the two misses cancel in the total. This split was added after the run and is a lead, not a registered finding.</p>
+<p>The other makers miss in level and in shape. Copy and alter values whole words too much (−0.15). Table and grille values them far too little (−1.05). The table cipher crosses zero (+0.12).</p>
+<h3 id="311-ciphers-of-running-text">3.11 Ciphers of running text</h3>
+<p>Could a cipher of a real text give that curve? A family of verbose ciphers was registered and searched. A member strips a Latin, Italian or English text to its letters, so that the plaintext’s own word breaks are gone. Each written word then stands for the next few letters, 1 to 4 on average. Each letter has from one to eight alternative spellings chosen by chance, and a word may or may not carry an end mark. A coarse grid of 1,152 members and a fine search of 18,000 random settings were scored against nine figures of the manuscript’s curve. Twenty-four champions were then read in full: the nearest member of the coarse grid for each language and message rate, and the three nearest of the fine search for each language. One champion failed its own check and does not count.</p>
+<p>All the others failed. The nearest failed one figure outright and leaned on three more: its share of new words was 18.4%, against the manuscript’s 12.9% on the same count (which leaves out line-edge words). Every member near the manuscript carries 1.5 to 2.25 letters per written word. A message under such a cipher would be 9,000 to 13,000 words of Latin at most for the whole book.</p>
+<p>The family is excluded. The kind is not. One cipher just outside the registered family passed thinly, on a plaintext that turned out to contain a repeated section; on the corrected text it failed.</p>
+<h3 id="312-the-tie-between-neighbouring-words">3.12 The tie between neighbouring words</h3>
+<p>Inside a line, the end of a word tells about the start of the next: 0.19 bits per word from the last glyph of the word before, and nothing across a line break (−0.04). The tie is 0.11 to 0.12 bits in language A, by test, and 0.23 in language B. It has an unusual shape. One pair, a word ending in y followed by a word beginning with q, supplies 59% of it. In cipher books and in two real texts the largest pair supplies 8% to 13%, and half the tie takes 6 to 17 pairs. In size the two real texts are not far off: English prose ties about as much as the manuscript (0.26) and Italian verse more (0.30), while Latin prose with its own words shows no tie. It is the shape that differs.</p>
+<p>The published makers show almost no tie (table cipher −0.004, table and grille −0.017, copy and alter 0.03). Verbose ciphers of running text show a large one, because their word breaks fall inside plaintext words; alternative spellings can hide much of it from this measure. Of 168 ciphers read on the curve and the tie together, none gives both. An earlier claim from the same test, that alternative spellings bring a cipher’s tie down to the manuscript’s size, was withdrawn in the next test, once a floor had been added to the measure.</p>
+<p>Generator A gives the tie at the last glyph: 0.19 against 0.19 over the whole book, 0.10 against 0.11 in language A and 0.24 against 0.23 in language B. It falls short at longer reach. From the last two glyphs the manuscript’s tie is 0.27 and the generator’s 0.21, and from six symbols 0.61 against 0.42. In language A the manuscript’s tie doubles from one glyph to two (0.11 to 0.23) and the generator’s does not move. Two rules, each with a weight confirmed on unseen pages, together close 32% (error 6%) of what the generator misses at the first two glyphs of the next word, and 28% (error 10%) of the shortfall in the two-glyph total, which they bring to 0.227 against the manuscript’s 0.273 and the unrepaired generator’s 0.210. No repair was entered as a new maker.</p>
+<h3 id="313-could-a-hand-have-worked-the-generator">3.13 Could a hand have worked the generator?</h3>
+<p>Generator A3 holds 13,831 table entries: 6,355 for language A and 7,476 for B, stored as 9,100 numbers, with 172 more for the lean. That is about 35 sheets of 400 entries. It is not a device for a desk.</p>
+<p>Its tables were then cut, by one fixed rule that gives each entry room in proportion to its use, to sheets of 3,200, 1,600, 800 and 400 entries per language, and 14 books were written at each size. Three marks were read on each (<a class="xref" href="#fig-2">Figure 2</a> and <a class="xref" href="#tab-4">Table 4</a>).</p>
+<figure id="fig-2">
+<img src="figures/fig2_sheets.svg" alt="Figure 2. Generator A3 cut down to sheets of fewer table entries. Each dot is one of 14 books; the bar is their mean; the dashed line is the manuscript. Panel A: the learning-curve level D(1). Panel B: the number of different words in the book.">
+<figcaption><strong>Figure 2.</strong> Generator A3 cut down to sheets of fewer table entries. Each dot is one of 14 books; the bar is their mean; the dashed line is the manuscript. Panel A: the learning-curve level D(1). Panel B: the number of different words in the book.</figcaption>
+</figure>
+<figure class="table" id="tab-4">
+<figcaption id="tab-4-cap"><strong>Table 4.</strong> Generator A3 at full size and cut to sheets. Means of 14 books. “Entries” are per language for the cut sheets.</figcaption>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="tab-4-cap">
+<table style="--cols:7">
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:right">Manuscript</th>
+<th style="text-align:right">Full</th>
+<th style="text-align:right">3,200</th>
+<th style="text-align:right">1,600</th>
+<th style="text-align:right">800</th>
+<th style="text-align:right">400</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Rare words on a page (share)</td>
+<td style="text-align:right">0.072</td>
+<td style="text-align:right">0.066</td>
+<td style="text-align:right">0.069</td>
+<td style="text-align:right">0.071</td>
+<td style="text-align:right">0.076</td>
+<td style="text-align:right">0.066</td>
+</tr>
+<tr>
+<td style="text-align:left">Learning curve, D(1)</td>
+<td style="text-align:right">−0.500</td>
+<td style="text-align:right">−0.521</td>
+<td style="text-align:right">−0.051</td>
+<td style="text-align:right">+0.067</td>
+<td style="text-align:right">+0.118</td>
+<td style="text-align:right">+0.248</td>
+</tr>
+<tr>
+<td style="text-align:left">Tie between words (bits)</td>
+<td style="text-align:right">0.191</td>
+<td style="text-align:right">0.192</td>
+<td style="text-align:right">0.199</td>
+<td style="text-align:right">0.237</td>
+<td style="text-align:right">0.284</td>
+<td style="text-align:right">0.272</td>
+</tr>
+<tr>
+<td style="text-align:left">Different words in the book</td>
+<td style="text-align:right">6,096</td>
+<td style="text-align:right">5,931</td>
+<td style="text-align:right">3,880</td>
+<td style="text-align:right">3,049</td>
+<td style="text-align:right">2,642</td>
+<td style="text-align:right">1,558</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p>The rare-word mark survives every cut. The learning-curve mark does not. At 3,200 entries per language D(1) is still below zero but at a tenth of its size, and at 1,600 and below whole-word memory overtakes spelling. A small sheet spells few different words, and memory then catches the speller. The tie also changes shape on the smaller sheets: the pair y then q carries less than a third of it at 1,600 and at 400 entries, against 56% in the manuscript on the same count.</p>
+<p>Only one way of cutting was tried. A sheet designed by hand, with a rule for making rare words from common ones, was not. As built, the generator describes the habits of the scribes. It does not show the device they used, if they used one.</p>
+<h3 id="314-all-makers-against-all-findings">3.14 All makers against all findings</h3>
+<p><a class="xref" href="#tab-5">Table 5</a> sets each maker against each finding.</p>
+<figure class="table" id="tab-5">
+<figcaption id="tab-5-cap"><strong>Table 5.</strong> Makers against findings. <em>Yes</em>: the maker’s books show the finding at about the manuscript’s size. <em>Part</em>: they show it, short of the size. <em>Can</em>: argued, not counted. <em>No</em>: counted and failed, for the maker as built. <em>Against</em>: the evidence tells against it without a count that fails it. A dash means nobody has set that maker against that finding; it is not a failure. Two cells of row 3 come from the card of Section 3.8, on its own pages; the study’s scoreboard leaves them unread.</figcaption>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="tab-5-cap">
+<table style="--cols:7">
+<thead>
+<tr>
+<th style="text-align:left">Finding</th>
+<th style="text-align:left">Manuscript</th>
+<th style="text-align:left">Generator A</th>
+<th style="text-align:left">Copy and alter</th>
+<th style="text-align:left">Table and grille</th>
+<th style="text-align:left">Table cipher</th>
+<th style="text-align:left">Plain language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1. Place in the line tells about a word (bits per glyph)</td>
+<td style="text-align:left">0.085</td>
+<td style="text-align:left">0.061, part</td>
+<td style="text-align:left">0.042, part</td>
+<td style="text-align:left">−0.005, no</td>
+<td style="text-align:left">−0.007, no</td>
+<td style="text-align:left">−0.031, no</td>
+</tr>
+<tr>
+<td style="text-align:left">2. The word before tells about a word (bits per glyph)</td>
+<td style="text-align:left">0.066</td>
+<td style="text-align:left">0.040, part</td>
+<td style="text-align:left">0.015, part</td>
+<td style="text-align:left">−0.003, no</td>
+<td style="text-align:left">−0.001, no</td>
+<td style="text-align:left">−0.001, not shown</td>
+</tr>
+<tr>
+<td style="text-align:left">3. Rare words seldom repeat on a page (share)</td>
+<td style="text-align:left">0.072</td>
+<td style="text-align:left">0.066, yes (A3)</td>
+<td style="text-align:left">no (3 to 5 times too often)</td>
+<td style="text-align:left">0.75 against 0.095, no</td>
+<td style="text-align:left">0.07 to 0.08 against 0.095, yes; too few look-alike words</td>
+<td style="text-align:left">no, as Latin prose</td>
+</tr>
+<tr>
+<td style="text-align:left">4. A line avoids the opening of the line above</td>
+<td style="text-align:left">9.6% against 16.2%</td>
+<td style="text-align:left">can</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">no, as copied prose</td>
+</tr>
+<tr>
+<td style="text-align:left">5. No text runs over a page break</td>
+<td style="text-align:left">run-on 0.01</td>
+<td style="text-align:left">can</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">no, as running prose</td>
+</tr>
+<tr>
+<td style="text-align:left">6. Pages differ beyond their size (ratio)</td>
+<td style="text-align:left">1.58</td>
+<td style="text-align:left">1.10 to 1.25, part</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+</tr>
+<tr>
+<td style="text-align:left">7. Tall glyphs p and f stand where there is room above</td>
+<td style="text-align:left">odds about 4 (language B)</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+</tr>
+<tr>
+<td style="text-align:left">8. The choice between k and t stays open (bits of 0.93)</td>
+<td style="text-align:left">0.83</td>
+<td style="text-align:left">can</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">can</td>
+</tr>
+<tr>
+<td style="text-align:left">9. Nothing ties drawings to nearby words</td>
+<td style="text-align:left">none beyond label length</td>
+<td style="text-align:left">can</td>
+<td style="text-align:left">can</td>
+<td style="text-align:left">can</td>
+<td style="text-align:left">against</td>
+<td style="text-align:left">against</td>
+</tr>
+<tr>
+<td style="text-align:left">10. No squeeze at the page foot; long first paragraph</td>
+<td style="text-align:left">1.34 times</td>
+<td style="text-align:left">can</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">–</td>
+<td style="text-align:left">no, as text fitted page for page</td>
+</tr>
+<tr>
+<td style="text-align:left">11. Bits per word left open</td>
+<td style="text-align:left">10.1</td>
+<td style="text-align:left">10.2, yes</td>
+<td style="text-align:left">9.4, less</td>
+<td style="text-align:left">12.6, more</td>
+<td style="text-align:left">11.3, more</td>
+<td style="text-align:left">15.2, more</td>
+</tr>
+<tr>
+<td style="text-align:left">12. No rule from two neighbours together</td>
+<td style="text-align:left">none found</td>
+<td style="text-align:left">yes</td>
+<td style="text-align:left">against</td>
+<td style="text-align:left">yes</td>
+<td style="text-align:left">yes</td>
+<td style="text-align:left">yes</td>
+</tr>
+<tr>
+<td style="text-align:left">13. Learning curve, D(1)</td>
+<td style="text-align:left">−0.50</td>
+<td style="text-align:left">−0.61, no; −0.52 after repair (A3), yes</td>
+<td style="text-align:left">−0.15, no</td>
+<td style="text-align:left">−1.05, no</td>
+<td style="text-align:left">+0.12, no</td>
+<td style="text-align:left">+1.7 to +4.1, no</td>
+</tr>
+<tr>
+<td style="text-align:left">14. Tie between words, from the last glyph (bits)</td>
+<td style="text-align:left">0.19</td>
+<td style="text-align:left">0.19, yes; short at longer reach</td>
+<td style="text-align:left">0.03, no</td>
+<td style="text-align:left">none, no</td>
+<td style="text-align:left">none, no</td>
+<td style="text-align:left">none in Latin, no; Italian verse 0.30, too much; English prose 0.26, about as much</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p>Three things stand out. Every maker other than the study’s fails at least one finding as built. The study’s generator, with its one repair, shows every finding in kind. Even so, five of its cells are arguments and not counts, one is unread, it is short of the manuscript’s size in four, and its repair of the learning curve holds only for the book as a whole. And the table is thin where it most needs filling: the published makers have not been set against most findings, and generator A3 has been read on only three.</p>
+<p>The two-neighbour formula is not in the table. Fifteen of 17 registered tests found no rule from two neighbours together (p from 0.16 to 0.95). That excludes a rule that holds through the book and acts on a word’s opening, ending or tall glyph. A rule that changes from page to page, or acts on whole words, was not tested.</p>
+<h2 id="4-discussion">4 Discussion</h2>
+<h3 id="41-what-the-evidence-supports">4.1 What the evidence supports</h3>
+<p>The text is built by rule from the word up to the page. Words are assembled from a small stock of pieces. Each word is fitted to the one before and cut off at the line’s edge. Both edges of the line are marked. A page has a bias of its own, and a sheet shares part of it. Nothing measured needs a meaning to explain it.</p>
+<p>Against a natural language written out plainly, the evidence is strong for the three languages tried. The learning curve differs in sign and by several bits per word. Rare words are not carried along a page as in a recipe book. The line is composed as a line.</p>
+<p>Against a cipher of running text the evidence is narrower. Table ciphers, as published, fail on the line and on the tie between words. Verbose ciphers of running text were bounded: the registered family fails, and its nearest members would carry a short message at great cost in writing.</p>
+<p>For a rule-bound procedure the evidence is that one can be written. It shows every finding in kind, where each rival fails at least one.</p>
+<h3 id="42-what-the-evidence-does-not-support">4.2 What the evidence does not support</h3>
+<p>The study did not show that the text is empty. A verbose cipher whose choice among tables leans by page gives the same surface. A cipher with many alternative spellings and a rule of its own between words is, in the record’s words, something that no count on the transliteration can strike. An earlier claim to have shut out two classes of cipher did not survive review.</p>
+<p>The generator is also not the book. Its pages are told from real ones. It is short at the longer reach of the tie between words, most of all in language A. Its repair of the learning curve holds for the whole book and fails by place in the line. And matching every measure would not show that the text was made that way.</p>
+<p>Nor did the study find how such a text was made in the 1400s. A reading of period practice found nothing that works as the generator does. The tables of the Book of Soyga and the figures of geomancy are made from two inputs together [<a class="cite" href="#ref-18">18</a>], which the text does not show. Fontana’s cipher of about 1430 is a plain sign for each letter. Hermes has argued that the invented words of Trithemius’s <em>Polygraphia</em> give text of this kind [<a class="cite" href="#ref-19">19</a>]; that was not tested here. The nearest kind of book of the period is the <em>Ars notoria</em>, with its long strings of unreadable names, and the record offers it as a motive and not as evidence.</p>
+<h3 id="43-the-judged-probabilities">4.3 The judged probabilities</h3>
+<p><a class="xref" href="#tab-6">Table 6</a> gives the probabilities the study assigned and how they moved. They are judgements. They were proposed by the AI model that ran the study and are the author’s to decide. No calculation produces them, and the record’s own account of them is not fully consistent from one document to another.</p>
+<figure class="table" id="tab-6">
+<figcaption id="tab-6-cap"><strong>Table 6.</strong> The judged probabilities over time. Columns: a rule-bound procedure with no message; a message under a verbose, padded cipher; a natural language in an unknown script or simple cipher; something not yet imagined.</figcaption>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="tab-6-cap">
+<table style="--cols:6">
+<thead>
+<tr>
+<th style="text-align:left">Date (2026)</th>
+<th style="text-align:right">Rule</th>
+<th style="text-align:right">Cipher</th>
+<th style="text-align:right">Language</th>
+<th style="text-align:right">Other</th>
+<th style="text-align:left">What moved it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">26 November</td>
+<td style="text-align:right">70%</td>
+<td style="text-align:right">15%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:left">First judgement, from everything measured to that date</td>
+</tr>
+<tr>
+<td style="text-align:left">28 November</td>
+<td style="text-align:right">72%</td>
+<td style="text-align:right">15%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:left">Every division of the book found so far was a new weighting of the same word pieces</td>
+</tr>
+<tr>
+<td style="text-align:left">30 November</td>
+<td style="text-align:right">75%</td>
+<td style="text-align:right">15%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:left">Plain rules brought the written-down generator to 39 of 49 on held-out pages</td>
+</tr>
+<tr>
+<td style="text-align:left">1 December</td>
+<td style="text-align:right">77%</td>
+<td style="text-align:right">15%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:left">Tables by section beat tables by quire; the detectors fell</td>
+</tr>
+<tr>
+<td style="text-align:left">2 December</td>
+<td style="text-align:right">about 75%</td>
+<td style="text-align:right">about 10%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:left">18,000 ciphers searched; none gives the learning curve</td>
+</tr>
+<tr>
+<td style="text-align:left">3 December</td>
+<td style="text-align:right">about 78%</td>
+<td style="text-align:right">about 7%</td>
+<td style="text-align:right">5%</td>
+<td style="text-align:right">10%</td>
+<td style="text-align:left">No cipher gives the learning curve and the tie between words together</td>
+</tr>
+<tr>
+<td style="text-align:left">7 December</td>
+<td style="text-align:right">about 78%</td>
+<td style="text-align:right">about 7%</td>
+<td style="text-align:right">about 5%</td>
+<td style="text-align:right">about 10%</td>
+<td style="text-align:left">The hand-sized generator test; no change</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p>From 28 November to 1 December the record raises the first figure and leaves the others as first set, so the four do not sum to 100. On 2 December it gives the first figure as about 75%.</p>
+<p>Forecasts written before the tests were mixed. Several were right. The record owns others as wrong: two in the repairs of Section 3.12, and an even-odds forecast that a sheet of a few hundred entries would keep all three marks of Section 3.13.</p>
+<h3 id="44-what-would-change-the-judgement">4.4 What would change the judgement</h3>
+<p>The record names what would move it toward a message: structure at a distance in what the rules leave unpredicted; labels whose forms follow the things they label; or a cipher of a real text that reproduces the measured savings of Section 3.7. The later tests add two things such a cipher would also have to give: the learning curve and the tie between words. The record also concludes that further counts on the transliteration are unlikely to decide the question, and that what could still bear on meaning lies outside the transliteration, in the drawings at full size and in the ink.</p>
+<h2 id="limits">5 Limits</h2>
+<ul>
+<li><strong>One manuscript.</strong> There is no second text of this kind. Many questions rest on 28 to 36 usable sheets and about 120 drawn elements. The signs that the sheet matters were all measured on the same pages and are not independent.</li>
+<li><strong>AI models did the work.</strong> That includes the coding of drawings. Two passes by one model count as one witness. The first 14 tests came from a different model and were audited, not repeated. Four early tests by another assistant were never reviewed; nothing here rests on them alone.</li>
+<li><strong>Findings made after looking.</strong> Many results, above all before test 56, were noticed first and tested after. The ledger marks which. In this paper the change in zodiac label endings (Section 3.6) and the split of the learning curve by place in the line (Section 3.10) are of that kind.</li>
+<li><strong>The held-out pages were not unseen.</strong> See Section 2.3.</li>
+<li><strong>Low power in the negative tests.</strong> The tests for a tie between text and drawings, and for a calendar in the zodiac labels, would have seen only strong effects.</li>
+<li><strong>The card is the study’s own.</strong> The 49 measures were chosen by the study that built generator A. Scores on it compare makers. They do not measure distance from the manuscript in any absolute sense.</li>
+<li><strong>Rebuilt proposals.</strong> The published makers were rebuilt from descriptions. Their authors might build them otherwise.</li>
+<li><strong>Three comparison languages.</strong> The learning curve was run on Latin, Italian and English texts only, in prose and verse.</li>
+<li><strong>No human gibberish.</strong> Text written freely by people without meaning [<a class="cite" href="#ref-10">10</a>] was not compared.</li>
+<li><strong>A thin table.</strong> Many cells of <a class="xref" href="#tab-5">Table 5</a> are unread, and several are arguments.</li>
+<li><strong>One cut.</strong> The hand-sized generator of Section 3.13 was cut one way only.</li>
+<li><strong>Inconsistencies in the record.</strong> Some figures differ between documents because they count different things: the share of new words is 12.9% without line-edge words and 15.6% with them; the tie between words reads 0.191 or 0.193 by test; generator scores on the card differ with the set of pages. Finding 3 of <a class="xref" href="#tab-5">Table 5</a> is given there as a share; the same finding measured as bits saved by the page so far is 0.006 bits per glyph.</li>
+<li><strong>References.</strong> The reference list was written from memory and from the study’s notes and has not been checked against the sources.</li>
+</ul>
+<h2 id="data-and-code">Data and code</h2>
+<p>The study’s scripts, result files, registries and written record are kept in a version-controlled archive. It is not public at the time of writing, because it holds derived copies of third-party transliterations whose terms of reuse have not been checked. The two figures in this paper are drawn from the tests’ result files by scripts kept with them. A <a href="stages.html">companion page</a> lists every test with its question, method, result and present standing.</p>
+<h2 id="use-of-ai">Use of AI</h2>
+<p>Every analysis in this study was planned, coded, run and written up by large language models. From the fifteenth test onward the work was led by Anthropic’s Claude, with smaller Claude models reading files, writing code and recounting results. The first fourteen tests were run earlier by a Gemini model. Two other AI assistants ran some tests in parallel; the record calls them Neon and Carbon and does not say which models they were. Their claims were audited before use, and several shrank under audit. The drawings were coded by AI models.</p>
+<p>The author chose each next question, approved or refused each use of outside material, and set limits. This paper was drafted by Claude from the study’s record. Before publication, further Claude models compared the figures in the draft with the record, and the text was corrected where the two differed. That check was made by AI and does not stand in for review by people.</p>
+<h2 id="references">References</h2>
+<div class="note" role="note">
+<p><strong>Note.</strong> This list was written from memory and from the study’s notes. It has not been checked against the published sources, and details may be wrong.</p>
+</div>
+<ol class="references">
+<li id="ref-1">Clemens, R. (ed.) (2016). <em>The Voynich Manuscript</em>. New Haven: Beinecke Rare Book and Manuscript Library with Yale University Press.</li>
+<li id="ref-2">D’Imperio, M. E. (1978). <em>The Voynich Manuscript: An Elegant Enigma</em>. Fort George G. Meade, MD: National Security Agency.</li>
+<li id="ref-3">Reddy, S., and Knight, K. (2011). What we know about the Voynich manuscript. In <em>Proceedings of the 5th ACL-HLT Workshop on Language Technology for Cultural Heritage, Social Sciences, and Humanities</em>, 78–86.</li>
+<li id="ref-4">Montemurro, M. A., and Zanette, D. H. (2013). Keywords and co-occurrence patterns in the Voynich manuscript: an information-theoretic analysis. <em>PLoS ONE</em> 8(6), e66344.</li>
+<li id="ref-5">Bowern, C. L., and Lindemann, L. (2021). The linguistics of the Voynich manuscript. <em>Annual Review of Linguistics</em> 7, 285–308.</li>
+<li id="ref-6">Greshko, M. A. (2025). The Naibbe cipher: a substitution cipher that encrypts Latin and Italian as Voynich Manuscript-like ciphertext. <em>Cryptologia</em>.</li>
+<li id="ref-7">Rugg, G. (2004). An elegant hoax? A possible solution to the Voynich manuscript. <em>Cryptologia</em> 28(1), 31–46.</li>
+<li id="ref-8">Schinner, A. (2007). The Voynich manuscript: evidence of the hoax hypothesis. <em>Cryptologia</em> 31(2), 95–107.</li>
+<li id="ref-9">Timm, T., and Schinner, A. (2020). A possible generating algorithm of the Voynich manuscript. <em>Cryptologia</em> 44(1), 1–19.</li>
+<li id="ref-10">Gaskell, D. E., and Bowern, C. L. (2022). Gibberish after all? Voynichese is statistically similar to human-produced samples of meaningless text. In <em>Proceedings of the International Conference on the Voynich Manuscript 2022</em>, CEUR Workshop Proceedings 3313.</li>
+<li id="ref-11">Tiltman, J. H. (1967). The Voynich manuscript: “the most mysterious manuscript in the world”. <em>NSA Technical Journal</em> 12(3).</li>
+<li id="ref-12">Stolfi, J. (2000). A grammar for Voynichese words. Web document, Institute of Computing, University of Campinas.</li>
+<li id="ref-13">Currier, P. H. (1976). Papers on the Voynich manuscript. In M. E. D’Imperio (ed.), <em>New Research on the Voynich Manuscript: Proceedings of a Seminar</em>. Washington, DC.</li>
+<li id="ref-14">Davis, L. F. (2020). How many glyphs and how many scribes? Digital paleography and the Voynich manuscript. <em>Manuscript Studies</em> 5(1), 164–180.</li>
+<li id="ref-15">Zandbergen, R. <em>The Voynich Manuscript</em> (website, voynich.nu), with transliteration files in IVTFF format: ZL (Zandbergen and Landini), version 3b, 13 May 2025; GC (Claston, v101 alphabet), version 2a.</li>
+<li id="ref-16">Oquab, M., et al. (2023). DINOv2: learning robust visual features without supervision. arXiv:2304.07193.</li>
+<li id="ref-17">Kiessling, B. (2019). Kraken: a universal text recognizer for the humanities. In <em>Digital Humanities 2019</em>, Utrecht.</li>
+<li id="ref-18">Reeds, J. (2006). John Dee and the magic tables in the Book of Soyga. In S. Clucas (ed.), <em>John Dee: Interdisciplinary Studies in English Renaissance Thought</em>. Dordrecht: Springer.</li>
+<li id="ref-19">Hermes, J. (2022). Polygraphia III: the cipher that pretends to be an artificial language. In <em>Proceedings of the International Conference on the Voynich Manuscript 2022</em>, CEUR Workshop Proceedings 3313.</li>
+</ol>
+
+</article>
+</main>
+<footer class="site-footer">
+<p>The Voynich text, tested &middot; Draft 1 &middot; 7 December 2026</p>
+</footer>
+</body>
+</html>

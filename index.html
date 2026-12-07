@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Voynich text, tested: The Voynich text, tested</title>
+<meta name="description" content="A plain-language summary of a statistical study of how the text of the Voynich manuscript was made: what was tested, what stood, what failed, and what remains open.">
+<meta name="keywords" content="Voynich manuscript, summary, text generation, cipher, statistics">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="bar">
+<a class="site-title" href="index.html">The Voynich text, tested</a>
+<nav aria-label="Primary">
+<ul>
+<li><a href="index.html" aria-current="page">Summary</a></li>
+<li><a href="paper.html">Paper</a></li>
+<li><a href="stages.html">All tests</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<header class="article-head">
+<h1>The Voynich text, tested</h1>
+<p class="subtitle">A plain-language summary of what was tested and what was learned</p>
+<p class="byline"><span class="author">Jefftopia</span><br>Independent researcher</p>
+<p class="dateline">7 December 2026 &middot; Draft 1</p>
+<div class="note status" role="note">A draft, not peer reviewed. The analyses and this text were produced by AI models directed by one person, on one manuscript. The four percentages near the end are judgements, not measurements.</div>
+</header>
+<h2 id="in-brief">In brief</h2>
+<p>The text behaves like the output of a rule-bound procedure, and not like a language or a cipher of running text. A generator built from tables and rules shows every measured feature in kind, where each rival explanation fails at least one. But that generator is too large to have been worked by hand as built, and a heavily padded cipher cannot be ruled out. The study’s answer, about 78% for a procedure with no message, is a judgement and not a measurement.</p>
+<h2 id="the-question">The question</h2>
+<p>The Voynich manuscript is a book of the early 1400s written in a script that nobody can read. This study did not try to read it. It asked a narrower question that can be tested: <strong>what kind of process could have produced this text?</strong></p>
+<p>Three kinds of answer have been proposed. The text is a real language in an unknown script. Or it is a real text hidden by a cipher. Or it has no message and was made by following a procedure. Each answer was turned into something that can be run, a way of making a book, and each way was asked to reproduce what the real text does.</p>
+<h2 id="what-was-done">What was done</h2>
+<p>The study worked from a published transliteration of the manuscript (38,619 words) and checked some counts on a second, independent one. Its report has 133 sections covering tests numbered 1 to 159. The dated part of the record runs from 22 November to 7 December 2026.</p>
+<p>Three habits shaped the work.</p>
+<ol>
+<li><strong>Write the test down first.</strong> From test 56 onward the question, a forecast, the measure and the rule for reading it were fixed before the test ran.</li>
+<li><strong>Count twice.</strong> A result with a claim was counted again by a second program written separately, with a few recorded exceptions.</li>
+<li><strong>Show the test can see.</strong> Before a test could report “nothing found”, it was tried on made-up texts with a known effect planted in them. A test that missed the planted effect was thrown out.</li>
+</ol>
+<p>Everything was kept, including what failed. The ledger holds 82 findings marked firm, 303 further rows (mostly tests that found nothing, results later withdrawn, and leads), and 103 notes on the study’s own mistakes. The <a href="stages.html">list of all tests</a> gives every one.</p>
+<h2 id="what-was-tested-and-what-happened">What was tested and what happened</h2>
+<figure class="table" id="tab-1">
+<figcaption id="tab-1-cap"><strong>Table 1.</strong> The main questions, in the order they were asked.</figcaption>
+<div class="table-wrap" role="region" tabindex="0" aria-labelledby="tab-1-cap">
+<table style="--cols:3">
+<thead>
+<tr>
+<th style="text-align:left">Question</th>
+<th style="text-align:left">How it was tested</th>
+<th style="text-align:left">What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Is it a simple cipher of Latin or Italian?</td>
+<td style="text-align:left">A code-breaking program for letter-for-letter ciphers, first shown to solve test ciphers of Latin (99.9 to 100% of letters right), and looser readings as anagrams or without vowels</td>
+<td style="text-align:left">No. The program’s output matched a Latin dictionary 2.7 to 4.4% of the time, against 1.9 to 2.7% for meaningless test texts. The looser readings matched 55 to 78%, but meaningless text matched 39 to 61%, and no readable Latin came out</td>
+</tr>
+<tr>
+<td style="text-align:left">Does it run like prose copied onto pages?</td>
+<td style="text-align:left">Lines compared with 14 Latin prose manuscripts, with verse, and with a medieval list</td>
+<td style="text-align:left">No. Each line is a unit. The link between neighbouring words is 0.197 bits inside a line and 0.003 across a line break. The last word of a line is marked four to five times as strongly as in Latin prose</td>
+</tr>
+<tr>
+<td style="text-align:left">Does it use words as a text about something does?</td>
+<td style="text-align:left">Repeats of rare words, against a Latin recipe book and against copying programs</td>
+<td style="text-align:left">No. In the recipe book a rare word is 7.3 times as likely to return on the next line as on a far-off line of the page. In the manuscript’s recipe section, 1.1 times</td>
+</tr>
+<tr>
+<td style="text-align:left">Is the text tied to the drawings beside it?</td>
+<td style="text-align:left">Plant drawings coded blind, a vision model, and 711 open analyses with half the pages held back</td>
+<td style="text-align:left">None found, beyond labels on jars being longer than labels on plant parts. Only a strong tie could have been seen</td>
+</tr>
+<tr>
+<td style="text-align:left">Do the published ways of making such text reproduce it?</td>
+<td style="text-align:left">Three were rebuilt and scored on 49 measures</td>
+<td style="text-align:left">No. They match 10 to 15 of 49. The study’s own hand-built generator matches 39</td>
+</tr>
+<tr>
+<td style="text-align:left">Can the rules be written down and still hold on other pages?</td>
+<td style="text-align:left">A generator made of readable rules, fitted on 119 pages and scored on the other 78</td>
+<td style="text-align:left">In part. It matches 39 of 49 measures, and a detector still tells its pages from real ones (0.66 to 0.75, where 0.5 is chance)</td>
+</tr>
+<tr>
+<td style="text-align:left">Does a reader learn it as one learns a language?</td>
+<td style="text-align:left">Two learners read more and more of the book: one knows two-glyph spelling habits, one also remembers whole words</td>
+<td style="text-align:left">No. In Latin, Italian and English, remembering whole words wins by 1.7 to 4.1 bits a word. Here spelling habits stay ahead at every amount read, by 0.50 bits a word at the end</td>
+</tr>
+<tr>
+<td style="text-align:left">Could a wordy cipher of a real text do that?</td>
+<td style="text-align:left">18,000 ciphers of Latin, Italian and English searched</td>
+<td style="text-align:left">None did. The nearest failed one figure of nine outright and leaned on three more. A cipher that near carries only 1.5 to 2.25 letters a written word. The kind is narrowed, not ruled out</td>
+</tr>
+<tr>
+<td style="text-align:left">Could a person have worked the generator by hand?</td>
+<td style="text-align:left">Its tables were counted, then cut down to sheets of 3,200 to 400 entries</td>
+<td style="text-align:left">Not as built. It holds 13,831 entries. Cut to 1,600 or fewer for each of the two “languages”, it loses the learning mark, and its vocabulary shrinks</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+<p><a class="xref" href="#fig-1">Figure 1</a> shows the learning test, which turned out to be the sharpest single measurement in the study.</p>
+<figure id="fig-1">
+<img src="figures/fig1_learning_curve.svg" alt="Figure 1. What remembering whole words is worth, beyond two-glyph spelling habits, as a learner reads more of the book. Below zero, spelling habits predict unseen pages better than word memory. The manuscript (black, with its standard error) stays below zero throughout. The coloured lines are books written by the study&#x27;s generator (A, and A3 after one repair) and by three published methods. Latin, Italian and English texts lie far above the top of this chart, at +1.7 to +4.1.">
+<figcaption><strong>Figure 1.</strong> What remembering whole words is worth, beyond two-glyph spelling habits, as a learner reads more of the book. Below zero, spelling habits predict unseen pages better than word memory. The manuscript (black, with its standard error) stays below zero throughout. The coloured lines are books written by the study's generator (A, and A3 after one repair) and by three published methods. Latin, Italian and English texts lie far above the top of this chart, at +1.7 to +4.1.</figcaption>
+</figure>
+<h2 id="what-stands">What stands</h2>
+<p><strong>The text is built from the word up to the page.</strong> Words are assembled from a small stock of openings and endings. A word leans on the word before it, and that link stops dead at the edge of a line. A line avoids beginning with the same glyph as the line above (9.6% of lines do, where shuffled lines give 16.2%). No paragraph was found to run over a page break. A page leans toward certain word forms, and the two leaves of one folded sheet share part of that leaning.</p>
+<p><strong>Forms come round again; words mostly do not.</strong> Words written exactly twice have both copies on one page 72 times in 1,005. Chance placement that keeps the forms gives 57. Programs that copy earlier words give 234 to 295.</p>
+<p><strong>The two “languages” differ in their tables, most at the front of the word.</strong> The first glyph carries 0.227 and 0.242 bits of the difference, against at most 0.098 in twelve comparisons between known texts.</p>
+<p><strong>Nothing found needs a meaning to explain it.</strong> No count tied the form of a word to what is drawn beside it. The one tie found is that labels on jars are longer than labels on plant parts. The labels in the zodiac diagrams count no days and follow none of the seven medieval tables of degrees that were tried.</p>
+<p><strong>The study’s generator comes nearest, and is not the book.</strong> Each of the other ways of making the text fails at least one finding outright. The generator, after one repair, shows every finding in kind. It is still short of several in size, some of its findings are argued and not counted, and its pages can be told from real ones.</p>
+<h2 id="what-could-not-be-shown">What could not be shown</h2>
+<ul>
+<li>That the text is empty. A wordy cipher with many alternative spellings and a rule of its own between words would look the same in every count made here.</li>
+<li>That a person could have used the generator as it stands. As built it describes the scribes’ habits. It is not a device that fits on a desk.</li>
+<li>Why the two “languages” exist, why the sheet matters, or how the page’s leaning was set.</li>
+</ul>
+<h2 id="the-answer-as-a-judgement">The answer, as a judgement</h2>
+<p>After weighing all of this, the study’s numbers are:</p>
+<div class="table-wrap" role="region" tabindex="0" aria-label="Table (scrolls sideways on narrow screens)">
+<table style="--cols:2">
+<thead>
+<tr>
+<th style="text-align:left">Explanation</th>
+<th style="text-align:right">Judged chance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Made by a rule-bound procedure, with no message</td>
+<td style="text-align:right">about 78%</td>
+</tr>
+<tr>
+<td style="text-align:left">A message under a wordy, heavily padded cipher</td>
+<td style="text-align:right">about 7%</td>
+</tr>
+<tr>
+<td style="text-align:left">A natural language in an unknown script or simple cipher</td>
+<td style="text-align:right">about 5%</td>
+</tr>
+<tr>
+<td style="text-align:left">Something not yet imagined</td>
+<td style="text-align:right">about 10%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These are judgements. They were proposed by the AI model that ran the study and are the author’s to decide. They began at 70, 15, 5 and 10 on 26 November and moved as tests came in. Nothing measures them.</p>
+<h2 id="limits">Limits</h2>
+<ul>
+<li><strong>One manuscript.</strong> There is no second book of this kind to test on. Many questions rest on 28 to 36 usable sheets.</li>
+<li><strong>AI models did the work</strong>, including the marking of drawings. Two passes by one model count as one witness. The first 14 tests came from another model and were audited, not repeated.</li>
+<li><strong>Many findings were made after looking.</strong> The record marks which, and the paper says so where it matters.</li>
+<li><strong>Tests that found nothing could only have seen strong effects.</strong></li>
+<li><strong>The generator is not the book.</strong> Even a perfect match would not show the text was made that way.</li>
+<li><strong>No comparison was made with meaningless text written freely by people.</strong></li>
+<li><strong>The reference list in the paper has not been checked against the sources.</strong></li>
+</ul>
+<h2 id="read-more">Read more</h2>
+<ul>
+<li><a href="paper.html">The paper</a>: methods, results, the full comparison of explanations, and limits.</li>
+<li><a href="stages.html">All tests</a>: every test, what it asked, what it found, and whether it still stands.</li>
+</ul>
+
+</article>
+</main>
+<footer class="site-footer">
+<p>The Voynich text, tested &middot; Draft 1 &middot; 7 December 2026</p>
+</footer>
+</body>
+</html>

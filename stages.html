@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>All tests — The Voynich text, tested</title>
+<meta name="description" content="A catalogue of every test in a statistical study of the Voynich manuscript&#39;s text, with each test&#39;s question, method, result and present standing.">
+<meta name="keywords" content="Voynich manuscript, catalogue of tests, registered tests">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="bar">
+<a class="site-title" href="index.html">The Voynich text, tested</a>
+<nav aria-label="Primary">
+<ul>
+<li><a href="index.html">Summary</a></li>
+<li><a href="paper.html">Paper</a></li>
+<li><a href="stages.html" aria-current="page">All tests</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<article class="article">
+<header class="article-head">
+<h1>All tests</h1>
+<p class="subtitle">Every test in the study: what it asked, how, what it found, and whether it still stands</p>
+<p class="byline"><span class="author">Jefftopia</span><br>Independent researcher</p>
+<p class="dateline">7 December 2026 &middot; Draft 1</p>
+<div class="note status" role="note">Compiled by an AI reader from the study’s running report. The entries were not checked line by line against the report. Where an entry and the paper disagree, the paper’s figure was checked more closely.</div>
+</header>
+<h2 id="how-to-read-this-list">How to read this list</h2>
+<p>The study’s running report has 133 sections. Each entry below is one section, or one test inside a section, in the report’s order. An entry says what was asked, how it was tested, what was found, and where the result stands now that later tests have been run. Many early results were later narrowed or withdrawn, and the entries say so.</p>
+<p>A few names recur.</p>
+<ul>
+<li><strong>Registered</strong> means the question, the measure and the rule for reading it were fixed before the test ran. <strong>VOID</strong> means a registered test failed its own check that it could see a planted effect, so no reading is allowed. <strong>Post hoc</strong> means the result was noticed after looking.</li>
+<li><strong>gen8, Model12 to Model17, T3</strong> and “the writer” are generators built during the study. T3 is the hand-built generator that the <a href="paper.html">paper</a> calls generator A.</li>
+<li><strong>Carbon</strong>, “other agent” and “other session” are other AI assistants that ran some tests. Their claims were audited before use, and the entries give the outcome.</li>
+<li><strong>Languages A and B</strong> are Currier’s two statistical varieties of the text. A <strong>sheet</strong> is one folded piece of parchment, giving two leaves and four pages.</li>
+<li>Line numbers refer to the report, which is kept with the study’s record.</li>
+</ul>
+<p>The <a href="index.html">summary</a> gives the short account.</p>
+<h2 id="first-survey-encodings-entropy-decipherment-attempts">First survey: encodings, entropy, decipherment attempts</h2>
+<p>Report sections 1 to 18. Run by a different AI model from the rest; audited later (section 38), not repeated.</p>
+<h3 id="1-first-survey-corpus-hygiene-and-multiple-encodings">1. First survey: Corpus hygiene and multiple encodings</h3>
+<p><strong>Asked.</strong> Could transcription quirks create the patterns found later?</p>
+<p><strong>Method.</strong> Two independent transliterations (ZL3b-n, GC2a-n/v101) were parsed, plus a collapsed-glyph version and a comma-as-join variant, alongside Latin (Pliny, Caesar) and Italian (Dante) reference texts.</p>
+<p><strong>Found.</strong> ZL3b-n gives 38,619 clean tokens and 7,999 unique types (98.96% kept); GC2a-n gives 40,119 clean tokens and 9,436 types. Latin reference 34,390 tokens, Italian 37,800.</p>
+<p><strong>Standing.</strong> Not stated (set-up table only).</p>
+<p><em>Report lines: 8-22</em></p>
+<h3 id="2-first-survey-entropy-clustering-and-line-edge-atlas">2. First survey: Entropy, clustering and line-edge atlas</h3>
+<p><strong>Asked.</strong> How do the text’s character statistics, folio clusters and line and paragraph edges compare with Latin and Italian?</p>
+<p><strong>Method.</strong> Entropy of each transliteration against Latin and Italian; folio TF-IDF clustering (word-weighting) against Currier A/B, scribe and section labels; first-glyph divergence at line start against wrapped Latin and Italian.</p>
+<p><strong>Found.</strong> EVA-C h2 is 2.410 against Italian 3.105 and Latin 3.366. Unsupervised clustering recovers Currier A/B at ARI 0.960. Line-start divergence is 0.1745 bits against 0.0023 (Latin) and 0.0010 (Italian); the section says both “75×–170×” (heading) and “~75×–175×” (text).</p>
+<p><strong>Standing.</strong> Line-edge comparison reread in Sections 31 and 38, because the controls were wrapped running text, not verse.</p>
+<p><em>Report lines: 23-62</em></p>
+<h3 id="3-first-survey-seven-hypotheses-scored-on-13-measures">3. First survey: Seven hypotheses scored on 13 measures</h3>
+<p><strong>Asked.</strong> Which of seven generative hypotheses reproduces the text’s measured properties?</p>
+<p><strong>Method.</strong> Seven models simulated at matched scale and scored on 13 measures against the real text.</p>
+<p><strong>Found.</strong> Naibbe matches h2 (2.382) but has cross-word MI of 0.0042–0.0059 bits against 0.1425 (A) and 0.2516 (B), and topic silhouette -0.012 against +0.121. Self-citation (H6b) reaches edit-1 burstiness 1.78× but h2 2.925 and cross-word MI 0.0001.</p>
+<p><strong>Standing.</strong> Naibbe elimination stands (Section 38); the H6b elimination is reversed by Section 11.</p>
+<p><em>Report lines: 63-100</em></p>
+<h3 id="4-first-survey-decipherment-attacks-1-to-4">4. First survey: Decipherment attacks 1 to 4</h3>
+<p><strong>Asked.</strong> Can any substitution, homophonic, anagram or abjad solver turn the text into Latin or Italian?</p>
+<p><strong>Method.</strong> Solvers were first checked on positive controls (known encrypted Latin) and on negative controls (H6b, slot-table, shuffled text), then run on Currier A and B.</p>
+<p><strong>Found.</strong> Positive controls solved at 99.0%–100.0% letter accuracy; Voynich Latin dictionary hits were 2.7%–4.4%, against 1.9%–2.7% for gibberish controls. Naibbe-table inversion scored -5.957 against shuffled -5.912 ± 0.016. And 3 further tests (cross-word, anagram/abjad, graph alignment).</p>
+<p><strong>Standing.</strong> Stands (“definitively falsified”); Section 38 confirms.</p>
+<p><em>Report lines: 101-149</em></p>
+<h3 id="5-first-survey-semantic-anchors-and-bifolium-ordering">5. First survey: Semantic anchors and bifolium ordering</h3>
+<p><strong>Asked.</strong> Is there content-like structure linking sections, zodiac pages and physical sheets?</p>
+<p><strong>Method.</strong> Rare herbal words matched to pharmacy labels against frequency-matched controls; zodiac adjacency overlap; page-similarity of bound order against shuffled order.</p>
+<p><strong>Found.</strong> Herbal words appear as pharma labels 8.0% against 3.9% (p = 0.210, not significant). Zodiac adjacent folios overlap 3.36% against 1.61%. Same-bifolium partners 0.1681 cosine against 0.1099 for other sheets of the quire.</p>
+<p><strong>Standing.</strong> Herbal-label link not significant; zodiac result reread in Section 20; later sections qualify the bifolium “booklets”.</p>
+<p><em>Report lines: 150-179</em></p>
+<h3 id="6-first-survey-synthesis-of-sections-1-to-5">6. First survey: Synthesis of Sections 1 to 5</h3>
+<p><strong>Asked.</strong> What survives and what remains unsolved?</p>
+<p><strong>Method.</strong> Summary of earlier results; no new test.</p>
+<p><strong>Found.</strong> Simple ciphers and pure-gibberish models fail; Naibbe fails three tests (topic ΔI 0.001, edit-1 burstiness 0.83×, cross-word coupling 50× too weak). Viable space: a mechanism keeping topic boundaries and rigid boundary rules at h2 ≈ 2.41.</p>
+<p><strong>Standing.</strong> Later sections qualify it (Section 11 revives a rule-based generator; Section 38 audits the line grounds).</p>
+<p><em>Report lines: 180-187</em></p>
+<h3 id="7-first-survey-are-spaces-word-breaks">7. First survey: Are spaces word breaks?</h3>
+<p><strong>Asked.</strong> Are the spaces fake breaks, hidden letters, pen lifts or record-field separators?</p>
+<p><strong>Method.</strong> Spaceless and space-as-letter solver runs; skip-1 MI across a space against across a letter; re-gluing high-PMI pairs; column-position MI inside lines, against wrapped Latin and Italian.</p>
+<p><strong>Found.</strong> Across a space the Voynich skip-1 ratio is 0.99 (Latin 0.04, Italian 0.26). Re-gluing raises hapax rate from 14.2% to 39.0%. Interior first-char MI 0.0210 bits in A (p = 0.005). And 1 further test (solver).</p>
+<p><strong>Standing.</strong> Not stated; Section 38 later calls the interior positional syntax small (0.02 bits).</p>
+<p><em>Report lines: 188-231</em></p>
+<h3 id="8-first-survey-linear-b-style-paradigms-and-calligraphic-variants">8. First survey: Linear B style paradigms and calligraphic variants</h3>
+<p><strong>Asked.</strong> Do paragraphs behave like Linear B record templates, and are margin oddities calligraphic variants?</p>
+<p><strong>Method.</strong> Repeated-phrase coverage against Apicius+Cato recipes; Ventris-style stem and suffix tests with the self-citation control; matched-twin counts for line-end -m and paragraph-initial gallows.</p>
+<p><strong>Found.</strong> Recipes repeat 3-grams in 10.0% of tokens, Voynich 0.2%. Stem/suffix ratio is 2.96× in Latin, 1.47× (A) and 1.56× (B), but H6b also gives 1.60×. Line-end -m has a same-folio twin 1.72× above chance.</p>
+<p><strong>Standing.</strong> Not stated; the control shows stem co-occurrence alone cannot prove real roots.</p>
+<p><em>Report lines: 232-255</em></p>
+<h3 id="9-first-survey-latin-shorthand-and-real-syllabic-scripts">9. First survey: Latin shorthand and real syllabic scripts</h3>
+<p><strong>Asked.</strong> Do medieval Latin abbreviation or real syllabic/tonal scripts reproduce the text’s statistics?</p>
+<p><strong>Method.</strong> Cappelli-style Latin sigla, Korean Jamo, Vietnamese and Tibetan scored on 15 measures against the Voynich.</p>
+<p><strong>Found.</strong> Latin sigla raise h2 to 3.439–3.563, away from 2.410. Syllable-spaced Korean Jamo gives h2 2.381 and cross-word MI 0.1945 (Voynich 0.1995), but with shorter, far more rigid words (0.089 against 0.256).</p>
+<p><strong>Standing.</strong> Stands: no single tested model explains all verified properties.</p>
+<p><em>Report lines: 256-287</em></p>
+<h3 id="10-first-survey-anatomy-of-the-cross-word-boundary-coupling">10. First survey: Anatomy of the cross-word boundary coupling</h3>
+<p><strong>Asked.</strong> Does the neighbouring-word link come from choosing different words or adjusting the same word, and is it consistent and short-range?</p>
+<p><strong>Method.</strong> Chain-rule split of MI into choice and prefix adjustment, with Latin and Italian controls; fixed-body odds ratios; slices by dialect, scribe and section; lags 1 to 4.</p>
+<p><strong>Found.</strong> Prefix-adjustment share is 37.9%–46.6% in Voynich, 20.3% Italian, 17.3% Latin. Odds ratio of q-prefix after y is 8.01× in B. Lag 2 drops 99.6% from lag 1. And 1 further consistency test.</p>
+<p><strong>Standing.</strong> Stands; line-break behaviour of this link is tested in Section 12.</p>
+<p><em>Report lines: 288-342</em></p>
+<h3 id="11-first-survey-rebuilt-calibrated-generator-on-unseen-pages">11. First survey: Rebuilt calibrated generator on unseen pages</h3>
+<p><strong>Asked.</strong> Can a rule-only generator fitted on half the manuscript reproduce the other half?</p>
+<p><strong>Method.</strong> Five generator levels (L0-L4) fitted on 117 training folios and scored on 108 unseen folios against the real text on 22 measures; “within-dialect acid test” of section clustering.</p>
+<p><strong>Found.</strong> Error falls from RMS-Z 1.559 to 0.619 (60.3%). But within Currier B, section silhouette is real +0.124 against generator -0.034 ± 0.027; within A, +0.105 against -0.079 ± 0.020.</p>
+<p><strong>Standing.</strong> Reverses the Section 3 H6b elimination; the “something genuine steers vocabulary” conclusion is weakened in Section 38.</p>
+<p><em>Report lines: 343-382</em></p>
+<h3 id="12-stage-8-content-against-scribe-drift-line-breaks-and-labels">12. Stage 8: Content against scribe drift, line breaks and labels</h3>
+<p><strong>Asked.</strong> Is the remaining signal scribal drift or content, does the y→q link cross line breaks, and do labels show bare noun stems?</p>
+<p><strong>Method.</strong> Section separation inside one scribe with stripped vocabulary tiers and quire-drift controls; link measured inside lines against across breaks; q- rates in labels against prose.</p>
+<p><strong>Found.</strong> Hand 2 separates Balneo from Herbal B at AUC 0.992–1.000 after stripping. Link falls from +0.2516 bits inside lines to +0.0026 (not significant) across breaks. q- is 17.2% in prose and 1.0% in labels. And 1 further test.</p>
+<p><strong>Standing.</strong> Line-break and “content” readings narrowed in Sections 35 and 38.</p>
+<p><em>Report lines: 383-444</em></p>
+<h3 id="13-stage-9-line-grammar-hmm-codebooks-and-zodiac-audit">13. Stage 9: Line-grammar HMM, codebooks and zodiac audit</h3>
+<p><strong>Asked.</strong> Is there a line grammar, do invertible Latin codebooks or a topic-seeded hoax fit better, and do zodiac pages follow the calendar?</p>
+<p><strong>Method.</strong> Hidden Markov models on held-out lines; codebook and topic-seeded generators scored on 15 measures; zodiac adjacent-month similarity against 1,000 permutations.</p>
+<p><strong>Found.</strong> Currier B order gain +0.376 bits per token (Apicius +0.382, wrapped Latin -0.005). Topic-seeded RMS-Z 0.700 against codebooks 1.421 and 1.513. Zodiac ring adjacent cosine 0.2855 against 0.2536 (p = 0.048).</p>
+<p><strong>Standing.</strong> Zodiac result qualified in Section 20; seed-palette reading withdrawn in Section 20.</p>
+<p><em>Report lines: 445-500</em></p>
+<h3 id="14-stage-10-label-chaining-drawn-objects-and-image-text-link">14. Stage 10: Label chaining, drawn objects and image-text link</h3>
+<p><strong>Asked.</strong> Do labels depend on the previous label, do drawn object types have their own word rules, and does image content match page text?</p>
+<p><strong>Method.</strong> Label order shuffled within each folio; jar against root and star against diagram labels; 120 herbal scans measured for visual traits and correlated with text.</p>
+<p><strong>Found.</strong> Neighbouring labels are 2.13× more often one glyph apart than chance. Jars against roots separate at AUC 0.922. Leaf complexity correlates with y- rate at rho +0.4841 (BH-FDR q &lt; 0.0005). And 3 further tests.</p>
+<p><strong>Standing.</strong> Corrected in Section 15: the plant link is sheet-level batching, not page-level.</p>
+<p><em>Report lines: 501-543</em></p>
+<h3 id="15-stage-11-same-sheet-kill-test-and-master-atlas">15. Stage 11: Same-sheet kill-test and master atlas</h3>
+<p><strong>Asked.</strong> Does the front or back of the same leaf match its own drawing, and what is the overall prefix/suffix structure?</p>
+<p><strong>Method.</strong> Recto against verso comparison on 45 leaves; between-sheet correlations on 24 bifolia; opener, ending and stem-by-suffix atlases over 38,619 tokens.</p>
+<p><strong>Found.</strong> Within a leaf, y- rho is -0.145 (p = 0.353; 22/44 agree). Between bifolia it is +0.6843. Thirteen opener classes cover 88.64% of tokens.</p>
+<p><strong>Standing.</strong> Page-by-page drawing hypothesis falsified inside Herbal A; atlas is descriptive.</p>
+<p><em>Report lines: 544-622</em></p>
+<h3 id="16-stage-12-herbal-a-booklets-and-middle-core-ablation">16. Stage 12: Herbal A booklets and middle-core ablation</h3>
+<p><strong>Asked.</strong> Do Herbal A sheets form text-defined booklets, and do word middles carry topic?</p>
+<p><strong>Method.</strong> Text-only clustering of 24 bifolia; visual prediction of clusters; middle-core stripping against Latin and Italian; topic classification with parts erased.</p>
+<p><strong>Found.</strong> Three clusters (ARI 1.000); leaf complexity separates A-ch from A-y at AUC 1.000. 43.28% of words have an empty middle against 7.18% in Latin. Prefix+suffix alone gives AUC 0.977–1.000. And 2 further tests.</p>
+<p><strong>Standing.</strong> Booklets later found barely apart as word lists (Stage 15, Section 19.4; Section 38).</p>
+<p><em>Report lines: 623-684</em></p>
+<h3 id="17-stage-13-a-y2-to-pharma-bridge-and-core-rigidity">17. Stage 13: A-y2 to Pharma bridge and core rigidity</h3>
+<p><strong>Asked.</strong> Is the A-y2 sheet group tied to Pharma beyond page proximity, and how ordered are word middles?</p>
+<p><strong>Method.</strong> Early against late A-y2 sheets compared with Pharma by rare-word cosine and label rates; order, lock and chain tests on non-empty cores against Latin and Italian.</p>
+<p><strong>Found.</strong> Early A-y2 against other sheets: rare cosine difference +0.0221 (p = 0.0005). Core internal h2 2.542–2.665 against 3.104–3.190; single-chain compliance 65.6% in B against 45.5% Latin.</p>
+<p><strong>Standing.</strong> The p = 0.0005 anchor is replaced in Section 19.2 by general vocabulary nearness.</p>
+<p><em>Report lines: 685-724</em></p>
+<h3 id="18-stage-14-recipes-quire-cross-script-benchmarks-and-scorecard">18. Stage 14: Recipes quire, cross-script benchmarks and scorecard</h3>
+<p><strong>Asked.</strong> How is the recipes quire organised, and which two explanations rank highest overall?</p>
+<p><strong>Method.</strong> Bifolium clustering and rare-marker bunching in Quire T; 11 systems compared on empty-core share, entropy and slot ablation; a 20-point scorecard.</p>
+<p><strong>Found.</strong> Quire T sheet clustering ICC +0.921; Balneo-marker Fano 2.282 against 1.336 (p = 0.002). Scorecard: copy-and-vary 17/20 against nomenclature 15/20. And 2 further tests.</p>
+<p><strong>Standing.</strong> Marker result withdrawn in Section 20; scorecard not re-scored (19.5) and rests on line criteria (Section 38).</p>
+<p><em>Report lines: 725-783</em></p>
+<h2 id="the-line-its-edges-its-openings-verse-and-lists">The line: its edges, its openings, verse and lists</h2>
+<p>Report sections 19 to 42.</p>
+<h3 id="19-stage-15-four-tests-splitting-the-last-two-explanations">19. Stage 15: Four tests splitting the last two explanations</h3>
+<p><strong>Asked.</strong> Do paragraphs, labels, line edges and the two “languages” look like content or like rule-driven text?</p>
+<p><strong>Method.</strong> Rare-word echo across lines against 351 Latin recipes; label words against plant-page use; neighbour link across drawings and breaks; respelling learner on A against B.</p>
+<p><strong>Found.</strong> Next-line echo ×1.1 in the recipes quire against ×7.3 in Latin recipes. Labels found in plant pages: 38 of 168 against 61 expected (p = 0.001). Link +0.024 across a drawing against +0.197 in a line. A-to-B respelling closes 41% (Latin 76%).</p>
+<p><strong>Standing.</strong> Replaces Section 17’s anchor; the 36–49% figure corrected after review; parts later reread (Sections 31, 35).</p>
+<p><em>Report lines: 784-901</em></p>
+<h3 id="20-stage-16-zodiac-first-lines-scribes-and-generator">20. Stage 16: Zodiac, first lines, scribes and generator</h3>
+<p><strong>Asked.</strong> Do the two remaining content claims survive, and can one generator with the new habits match held-out pages?</p>
+<p><strong>Method.</strong> Zodiac neighbour sharing by label commonness; look-alike controls for “bathing words”; classes of one-off first-line words; scribe-by-section habit tables; generator scored on 52 held-out pages.</p>
+<p><strong>Found.</strong> Neighbouring zodiac pages share labels ×2.07 (p = 0.008), but 17 of 19 are common words. Look-alike control p = 0.51. Generator matches 38 of 45 measures (earlier 32, word-by-word 19). And 2 further tests.</p>
+<p><strong>Standing.</strong> Withdraws zodiac and marker items from Section 18 as evidence of content.</p>
+<p><em>Report lines: 902-1025</em></p>
+<h3 id="21-stage-17-a-real-herbal-through-the-picture-test">21. Stage 17: A real herbal through the picture test</h3>
+<p><strong>Asked.</strong> Does the finding that no word is tied to what is drawn show the text is not about plants?</p>
+<p><strong>Method.</strong> Culpeper’s herbal: uses text and descriptions, cut to manuscript size, tested for words tied to five keyword-coded looks, against the manuscript’s 117 pages.</p>
+<p><strong>Found.</strong> Manuscript 0 words tied, look guessed 51%. Culpeper uses text at same size 0.1 per draw, 50%. Culpeper descriptions 2.2 per draw, 58%.</p>
+<p><strong>Standing.</strong> Narrows Section 15: rules out a describing text, not a text about uses. Not independently reviewed.</p>
+<p><em>Report lines: 1026-1052</em></p>
+<h3 id="22-stage-18-is-a-word-copied-from-the-word-above">22. Stage 18: Is a word copied from the word above?</h3>
+<p><strong>Asked.</strong> Is a word likelier to echo the word directly above than other words of that line?</p>
+<p><strong>Method.</strong> Index I (above-same-place against above-elsewhere, corrected for distance) at four aligned places; pass mark fixed in advance; planted copies tested.</p>
+<p><strong>Found.</strong> I = 1.01 (0.88 to 1.15); second transliteration 1.03. Planted 5% copying gives I = 1.97, so fewer than about 1 word in 100 is copied from above.</p>
+<p><strong>Standing.</strong> “No sign of it”; supports the generator design.</p>
+<p><em>Report lines: 1053-1090</em></p>
+<h3 id="23-stage-19-edge-words-as-ordinary-words-with-dressing">23. Stage 19: Edge words as ordinary words with dressing</h3>
+<p><strong>Asked.</strong> Are line-edge words ordinary words with added glyphs?</p>
+<p><strong>Method.</strong> Pre-set respelling-learner test against Latin with planted dressing; then exploratory single readings applied to both edge and mid-line lists; link among unmarked pairs.</p>
+<p><strong>Found.</strong> Pre-set test undecided (yardstick failed). Dropping first y, d or s closes 65% of the line-first difference. Link across breaks among unmarked pairs is -0.004 bits against +0.197 inside lines. And 2 further readings.</p>
+<p><strong>Standing.</strong> Pre-set test undecided; figures flagged as leads (chosen after seeing data).</p>
+<p><em>Report lines: 1091-1136</em></p>
+<h3 id="24-stage-20-the-line-first-yds-formation-tested">24. Stage 20: The line-first y/d/s formation tested</h3>
+<p><strong>Asked.</strong> Does the Section 23 lead hold on three untried checks?</p>
+<p><strong>Method.</strong> Three predictions with pass mark fixed in advance: second transliteration, first word after a drawing, every scribe-and-section cell.</p>
+<p><strong>Found.</strong> Share at line start against mid-line is 31.9% against 7.5% (×4.2); after a drawing ×3.6; cells ×2.2 to ×12.1.</p>
+<p><strong>Standing.</strong> Holds up (3 of 3). Review caveat: closing 50% of the difference fails when the 20 commonest words are removed (43%, 37%).</p>
+<p><em>Report lines: 1137-1174</em></p>
+<h3 id="25-stage-21-can-the-writing-order-be-read-from-habits">25. Stage 21: Can the writing order be read from habits?</h3>
+<p><strong>Asked.</strong> Are the two leaves of a sheet closer, and do habits drift in one direction over the writing?</p>
+<p><strong>Method.</strong> First principal axis of eight word-form rates per page (35% of spread); two tests with pass marks fixed in advance.</p>
+<p><strong>Found.</strong> Same-sheet leaves 0.53 against neighbours 0.61 (p = 0.033; 0.02 without bathing quire). Verso against recto shift -0.04 (p = 0.67); lower against upper half -0.13 (p = 0.09).</p>
+<p><strong>Standing.</strong> Neither test passes. Corrected: first run gave p = 0.002 from a biased shuffle.</p>
+<p><em>Report lines: 1175-1206</em></p>
+<h3 id="26-stage-22-generator-with-the-line-start-rule">26. Stage 22: Generator with the line-start rule</h3>
+<p><strong>Asked.</strong> Does making line-first words as ordinary words, with y/d/s in front, improve the generator?</p>
+<p><strong>Method.</strong> New generator (gen8) against the earlier one (gen7) on 52 held-out pages, three seed sets, pass mark fixed in advance.</p>
+<p><strong>Found.</strong> gen8 matches 39 of 45 earlier measures (gen7 38) and 4 of 4 new ones (gen7 2). Start-only forms: real 11.5%, gen8 10.4%, gen7 3.3%.</p>
+<p><strong>Standing.</strong> Rule earns its place; the one-measure edge is “no worse”. A slip (dropped q- adjustment) corrected.</p>
+<p><em>Report lines: 1207-1240</em></p>
+<h3 id="27-stage-23-the-line-end">27. Stage 23: The line end</h3>
+<p><strong>Asked.</strong> Is final m a margin mark, and does a swap rule improve the generator?</p>
+<p><strong>Method.</strong> Exploration of m at line ends; three pre-set predictions; generator gen9 with an r/l-to-m swap against gen8.</p>
+<p><strong>Found.</strong> Last word ends in m 16.9% at the right margin against 1.0% mid-line. Passes 1 of 3: short last lines carry m at 0.51 of margin rate; one cell ×4.96 against ×5. gen9 matches 42 of 49 against gen8’s 43.</p>
+<p><strong>Standing.</strong> Does not hold up; “m belongs to the margin” not supported; corrects Stage 22’s attribution of the miss.</p>
+<p><em>Report lines: 1241-1345</em></p>
+<h3 id="28-stage-24-line-first-words-end-differently">28. Stage 24: Line-first words end differently</h3>
+<p><strong>Asked.</strong> Do line-first words end in r more and y less often, beyond how they begin?</p>
+<p><strong>Method.</strong> Four predictions on 155 untried pages (2,436 line-first words), plus matching on openings and length.</p>
+<p><strong>Found.</strong> r 19.5% against 15.0% (+4.5 points); y 31.4% against 41.4% (-10.0 points). About half or more survives matching.</p>
+<p><strong>Standing.</strong> Mostly holds (3 of 4); second-transliteration r failed narrowly (+3.0 against 3.2). Corrects Section 27’s claim that y endings were unlooked-at.</p>
+<p><em>Report lines: 1346-1410</em></p>
+<h3 id="29-stage-25-ending-rule-for-fresh-start-words">29. Stage 25: Ending rule for fresh-start words</h3>
+<p><strong>Asked.</strong> Does adding an ending rule for line-first words improve the generator?</p>
+<p><strong>Method.</strong> gen10 against gen8 on 52 held-out pages with pass mark fixed in advance, plus later variants.</p>
+<p><strong>Found.</strong> Matches 41 against 43 earlier measures; line-position link 0.036 against 0.026 (real 0.047); line-first y/d/s forms fall from 29.1% to 21.9%.</p>
+<p><strong>Standing.</strong> No better; gen8 stays reference. Reviewer overturned the first explanation of the failure.</p>
+<p><em>Report lines: 1411-1478</em></p>
+<h3 id="30-stage-26-do-line-starts-draw-on-their-own-word-set">30. Stage 26: Do line starts draw on their own word set?</h3>
+<p><strong>Asked.</strong> Can which word stands first in a line be told from the word itself?</p>
+<p><strong>Method.</strong> Per-line first-word model on 3,173 lines, fitted on half the sheets; shape-only against word-level models; three controls.</p>
+<p><strong>Found.</strong> Word identity adds +0.061 bits per line (0.050 to 0.073) over opening/ending/length pairs. Finer shape alone gives +0.382, above the word model (+0.344). Only about 15% (0.39 of 2.63 bits) is predictable.</p>
+<p><strong>Standing.</strong> Holds up 3 of 3, but “a list of favoured words” not shown. Corrects Stage 25’s pairing reading.</p>
+<p><em>Report lines: 1479-1557</em></p>
+<h3 id="31-stage-27-tall-glyphs-at-line-start">31. Stage 27: Tall glyphs at line start</h3>
+<p><strong>Asked.</strong> Is a tall glyph welcome at the front of a line-first word and passed over inside it?</p>
+<p><strong>Method.</strong> Same first-word model with a tall-glyph weight; four predictions, three controls.</p>
+<p><strong>Found.</strong> Inside tall glyph multiplier ×0.44 (plain) and ×0.32 (bench). Words beginning with t stand first ×2.31 of chance. After a drawing the multiplier is ×1.04 (failed).</p>
+<p><strong>Standing.</strong> Mostly holds (3 of 4); true of t, p, f but not k. Corrects Stage 15: q- words are scarce at line start in language B only.</p>
+<p><em>Report lines: 1558-1645</em></p>
+<h3 id="32-stage-28-do-a-and-b-share-line-start-habits">32. Stage 28: Do A and B share line-start habits?</h3>
+<p><strong>Asked.</strong> Do line-start preferences learned on one language predict the other?</p>
+<p><strong>Method.</strong> Transfer score (across-fit gain over within-fit gain) between A, B and two batches inside B, with two controls.</p>
+<p><strong>Found.</strong> A fitted on B -0.45; B fitted on A 0.34. Inside B, recipes fitted on bathing 0.73, bathing on recipes -0.60.</p>
+<p><strong>Standing.</strong> Shared-preference claim and “divide is between languages” both not supported; language cannot be separated from scribe.</p>
+<p><em>Report lines: 1646-1712</em></p>
+<h3 id="33-stage-29-the-undressing-test">33. Stage 29: The undressing test</h3>
+<p><strong>Asked.</strong> Is the line-edge marking dressing (glyph tweaks) or choice of word?</p>
+<p><strong>Method.</strong> Learned one-glyph rewrites removing predictability, against planted dressing and planted choice controls; layout-only pouring test.</p>
+<p><strong>Found.</strong> First word: 63% removed (dressing control 79%, choice control 42%), reading undecided by rule (37 against 40 points). Last word: 28% removed, “mostly choice”. Layout gives about 0.045 bits for the first word, none for the last.</p>
+<p><strong>Standing.</strong> First word undecided; last word fragile; residue origin open.</p>
+<p><em>Report lines: 1713-1798</em></p>
+<h3 id="34-stage-30-real-manuscripts-measured-the-same-way">34. Stage 30: Real manuscripts measured the same way</h3>
+<p><strong>Asked.</strong> Do real Latin scribes mark line edges as strongly as the Voynich?</p>
+<p><strong>Method.</strong> Same predictability yardstick on 14 Latin prose manuscripts (set A), 7 chronicles (set B) and verse, after subtracting a shuffled-order baseline.</p>
+<p><strong>Found.</strong> Voynich over real prose: first word ×4.0 and last word ×5.0 as written; ×1.9 and ×4.2 after rewrites. Real prose marks edges 7%–9%, mostly split words. And 3 pre-set checks (two failed).</p>
+<p><strong>Standing.</strong> Last word clearly stronger; first word a boundary case (about ×2); word-cutting flaw works against result.</p>
+<p><em>Report lines: 1799-1889</em></p>
+<h3 id="35-stage-31-is-a-voynich-line-like-a-line-of-verse">35. Stage 31: Is a Voynich line like a line of verse?</h3>
+<p><strong>Asked.</strong> Does verse show the link reset at line breaks and strong line edges?</p>
+<p><strong>Method.</strong> Link kept across a line break and edge-marking by distance from the edge, for Voynich, Latin prose, Latin verse and Dante.</p>
+<p><strong>Found.</strong> Link kept: Voynich 0.02, Dante 0.06 (0.22 like with like), prose 1.19. Last word marked 33.5% Voynich, 53.3% Dante; first word 35.7% against 18.3%.</p>
+<p><strong>Standing.</strong> Narrows Stage 15: the link reset shows a line-composed text, not a text without content. Failed list check was a baseline error.</p>
+<p><em>Report lines: 1890-1966</em></p>
+<h3 id="36-stage-32-is-a-line-like-an-entry-in-a-real-list">36. Stage 32: Is a line like an entry in a real list?</h3>
+<p><strong>Asked.</strong> Does the line match entries of a real formulaic list?</p>
+<p><strong>Method.</strong> Same yardstick on 277 medieval Paris tax-roll entries, with plain and corrected scales.</p>
+<p><strong>Found.</strong> Tax rolls are marked everywhere (first 61%, second 51%, last but one 98%, last 98%), the Voynich only at its edges (35.7% and 33.5%).</p>
+<p><strong>Standing.</strong> Not like this list; one small, extreme list cannot speak for lists in general.</p>
+<p><em>Report lines: 1967-2051</em></p>
+<h3 id="37-stage-33-what-synthetic-line-reproduces-the-voynich-line">37. Stage 33: What synthetic line reproduces the Voynich line?</h3>
+<p><strong>Asked.</strong> Which constructed lines, and does the generator, reproduce the line profile?</p>
+<p><strong>Method.</strong> Synthetic lists on the Voynich’s own 4,035 lines (S0-S5) and gen8/gen9 scored at four line places.</p>
+<p><strong>Found.</strong> Dressing at both ends on half the lines (S5) or special words on 55/45 lines (S3) match. gen8 gives 24.0% first and 10.6% last against 32.7% and 30.7%.</p>
+<p><strong>Standing.</strong> R1 pass for S5 is noise; generator does not reproduce the line end.</p>
+<p><em>Report lines: 2052-2127</em></p>
+<h3 id="38-audit-which-earlier-eliminations-still-stand">38. Audit: Which earlier eliminations still stand?</h3>
+<p><strong>Asked.</strong> Do the Section 1 to 18 eliminations survive Stages 15 to 33?</p>
+<p><strong>Method.</strong> Every ruled-out hypothesis and its grounds rechecked; no new measurement.</p>
+<p><strong>Found.</strong> None reversed; three need rewording. Earlier controls were running text (even Dante); verse loses most of the line link; “content survives” is weaker.</p>
+<p><strong>Standing.</strong> Corrects wording in Sections 2, 12 and 18; Section 16’s booklets and Section 7’s positional syntax disagreed with later stages.</p>
+<p><em>Report lines: 2128-2180</em></p>
+<h3 id="39-stage-34-can-the-order-of-lines-be-told">39. Stage 34: Can the order of lines be told?</h3>
+<p><strong>Asked.</strong> Do neighbouring lines depend on each other beyond the generator’s echo?</p>
+<p><strong>Method.</strong> Logistic model on shallow cues for next-line and direction tasks, against generator, Latin, Dante and shuffled controls.</p>
+<p><strong>Found.</strong> Next 62.9% (generator 59.8%), direction 61.5% (59.2%); from words alone, direction 48.6% (chance). Lines begin with the same glyph 9.6% against a shuffled 16.2%.</p>
+<p><strong>Standing.</strong> Mostly layout; avoidance is exploration; cannot show lines are unconnected in meaning.</p>
+<p><em>Report lines: 2181-2267</em></p>
+<h3 id="40-stage-35-a-line-avoids-beginning-like-the-line-above">40. Stage 35: A line avoids beginning like the line above</h3>
+<p><strong>Asked.</strong> Does the avoidance hold in the second transliteration and in every scribe-section cell?</p>
+<p><strong>Method.</strong> Neighbour first-glyph matches against 500 within-paragraph shuffles; nine alternative explanations.</p>
+<p><strong>Found.</strong> Second transliteration ratio 0.57, below all 500 shuffles. Plant pages 0.43, bathing 0.51, recipes 0.85.</p>
+<p><strong>Standing.</strong> Partly holds (1 of 2); recipe cell missed by 0.001 by chance; no alternative removed it.</p>
+<p><em>Report lines: 2268-2360</em></p>
+<h3 id="41-stage-36-search-for-other-line-to-line-dependencies">41. Stage 36: Search for other line-to-line dependencies</h3>
+<p><strong>Asked.</strong> Do lines depend on the line above in any other way?</p>
+<p><strong>Method.</strong> 27 feature pairings, found on half the sheets and confirmed on the other half; planted-effect sensitivity check.</p>
+<p><strong>Found.</strong> Only the known avoidance (×0.60) and line length (layout) were confirmed. The scan finds tendencies to repeat at 8–10 lines in 100.</p>
+<p><strong>Standing.</strong> No new dependencies; scan blind to “one sort of line follows another”, where Section 43 finds one.</p>
+<p><em>Report lines: 2361-2419</em></p>
+<h3 id="42-stage-37-six-passing-observations-followed-up">42. Stage 37: Six passing observations followed up</h3>
+<p><strong>Asked.</strong> Do six untested earlier observations hold?</p>
+<p><strong>Method.</strong> Six tests with readings fixed in advance, reviewer’s check scripts.</p>
+<p><strong>Found.</strong> Second lines begin with q 6.0% against 17.3% later (ratio 0.35), mostly because the line above begins with a gallows. Avoidance of the line above explains lines two to four apart. Six strongest line-end habits shared by both languages. And 3 further tests.</p>
+<p><strong>Standing.</strong> Two clean results, two sharpened, one plain no; one leads to Section 43.</p>
+<p><em>Report lines: 2420-2530</em></p>
+<h2 id="page-leaf-and-sheet-words-against-forms">Page, leaf and sheet; words against forms</h2>
+<p>Report sections 43 to 70. Sections 47 to 56 were run by another AI assistant; four of them were never reviewed.</p>
+<h3 id="43-stage-38-line-beginnings-follow-an-order-of-their-own">43. Stage 38: Line beginnings follow an order of their own</h3>
+<p><strong>Asked.</strong> Does what a line begins with depend on what the line above begins with, beyond avoiding the same opening?</p>
+<p><strong>Method.</strong> Compared observed opening pairs on consecutive lines with expected counts that keep each line’s place in the paragraph, and tested the pattern against pairs of neighbouring words inside a line (rank correlation fixed in advance), plus 7 reviewer checks.</p>
+<p><strong>Found.</strong> q-line then ch-line 57 against 19 expected; o-line then q-line 124 against 66. Knowing the opening above saves 0.09 to 0.12 bit of 3.15. Correlation with within-line pairs +0.08; the generator shows none of it.</p>
+<p><strong>Standing.</strong> Order is “exploration, robust”; the named pairs are exploration only; both pre-set readings confirmed.</p>
+<p><em>Report lines: 2531-2673</em></p>
+<h3 id="44-stage-39-is-a-lines-first-word-made-from-the-first-word-above">44. Stage 39: Is a line’s first word made from the first word above?</h3>
+<p><strong>Asked.</strong> Is the rest of a line’s first word copied, with a changed beginning, from the first word above?</p>
+<p><strong>Method.</strong> Edit-distance likeness of first words to the word above, to other words of that line, and to lines 2 to 4 up, against swaps among lines with the same opening; planted copies measure what the test can see.</p>
+<p><strong>Found.</strong> Index K = +0.010 (-0.004 to +0.024), range includes zero. Exact copies above about 3 lines in 100, or changed copies above about 5 to 6 in 100, would have been seen.</p>
+<p><strong>Standing.</strong> Copying “not shown”; not claimed to be absent. Nearby first words end alike as a class (exploration).</p>
+<p><em>Report lines: 2674-2749</em></p>
+<h3 id="45-stage-40-the-generator-shown-the-line-above">45. Stage 40: The generator shown the line above</h3>
+<p><strong>Asked.</strong> Does giving the generator a rule about the line above (avoid the same opening, or a full opening-order table) earn its place?</p>
+<p><strong>Method.</strong> Two rules added to gen8 (AVOID, TABLE), learned on 99 pages and scored on 52 held-out pages with 3 new measures and a 49-measure scorecard, over 7 seed sets.</p>
+<p><strong>Found.</strong> Neither rule beat the pass mark (gen8 41.7, AVOID 41.4, TABLE 40.7 of 49). The order learned on half the pages predicts the other half: +0.70 against chance -0.01.</p>
+<p><strong>Standing.</strong> gen8 stays the reference; order is real out of sample; no mechanism found. Reviewer corrected one reading and one bar.</p>
+<p><em>Report lines: 2750-2854</em></p>
+<h3 id="46-stage-41-do-first-words-down-a-paragraphs-margin-end-alike">46. Stage 41: Do first words down a paragraph’s margin end alike?</h3>
+<p><strong>Asked.</strong> Do first words of a paragraph’s lines share their last two glyphs more than chance, as a column of their own?</p>
+<p><strong>Method.</strong> Share of alike endings for first words 1 to 4 lines apart against swaps among same-scribe, same-section lines with the same opening, with a page-swap comparison and controls (copied Latin, two generators).</p>
+<p><strong>Found.</strong> 17.0% against 12.9% (+4.1 points, +2.9 to +5.5), in all large sections; copied Latin +0.4 once repeated “anno” is removed. Other words lean the same way, about half as strongly.</p>
+<p><strong>Standing.</strong> Ending likeness stands; the verdict “a column of their own” is withdrawn as not shown.</p>
+<p><em>Report lines: 2855-3023</em></p>
+<h3 id="47-stage-42-other-agent-mechanism-hunt-vertical-constraints-paragraph-state-rings-right-margin">47. Stage 42 (other agent): Mechanism hunt: vertical constraints, paragraph state, rings, right margin</h3>
+<p><strong>Asked.</strong> What produces the left-margin order, paragraph-level ending sharing, circular/label text behaviour and the right-margin gap to gen8?</p>
+<p><strong>Method.</strong> Four test suites on two transliterations against gen8, TABLE and copied Latin; drift-preserving rotation nulls for paragraph switching; same-page label scoring; decomposition of the right-margin gap.</p>
+<p><strong>Found.</strong> Currier B paragraphs shift on -edy ending (+0.0600) and q-initial (+0.0235); Currier A only q-initial (+0.0338). 84% of the right-margin gap lies in the last 3 glyphs. q avoids p,t,k,f both ways (x0.31 and x0.59). And 2 further groups of results.</p>
+<p><strong>Standing.</strong> Not stated beyond table verdicts; descender-collision idea “refuted”; later reviewed only in part (section 57).</p>
+<p><em>Report lines: 3024-3079</em></p>
+<h3 id="48-stage-43-other-agent-column-1-invariance-continuous-paragraph-modes-gen12">48. Stage 43 (other agent): Column-1 invariance, continuous paragraph modes, gen12</h3>
+<p><strong>Asked.</strong> Is the left column a first-order pattern across scribes, are paragraph differences discrete or continuous, and can a generator (Model12) carry them?</p>
+<p><strong>Method.</strong> Page-stratified permutation tests; mixture-model comparison against unimodal nulls; Model12 fitted on 99 pages, tuned on 46, scored on 52.</p>
+<p><strong>Found.</strong> No 2nd-order cycle (0 of 12 motifs); same pattern in all hands. Paragraph variation is one smooth axis, best fit by one cluster. Model12 reaches 16.1% on the right-margin measure against real 23.4% (gen8 9.1%).</p>
+<p><strong>Standing.</strong> Stated as resolved; not reviewed (section 57 says Stages 42 to 48 unreviewed).</p>
+<p><em>Report lines: 3082-3119</em></p>
+<h3 id="49-stage-44-other-agent-four-remaining-walls-margin-packing-non-prose-text-q-initial-column-1-stems">49. Stage 44 (other agent): Four remaining walls: margin packing, non-prose text, q-initial, column-1 stems</h3>
+<p><strong>Asked.</strong> What explains right-margin word choice, non-prose registers, Currier-B q-initial clustering and column-1 persistence once prefixes are stripped?</p>
+<p><strong>Method.</strong> Within-stratum permutations on line length versus final-word length; label and ring comparisons; conditioning on a preceding -y; node-permutation tests with and without front glyphs.</p>
+<p><strong>Found.</strong> Pre-margin line length correlates with final-word length (r = -0.3339). Currier-B q-initial clustering vanishes after conditioning on a preceding -y (+0.0001). Stripping y/d/s/t/o cuts column-1 information 74% but it survives. And 1 further test.</p>
+<p><strong>Standing.</strong> Not stated; later partly corrected (section 50: drawing-cut effect called Simpson’s paradox).</p>
+<p><em>Report lines: 3122-3151</em></p>
+<h3 id="50-stage-45-other-agent-bare-stem-column-1-core-width-budget-model13-label-grammar">50. Stage 45 (other agent): Bare-stem column-1 core, width-budget Model13, label grammar</h3>
+<p><strong>Asked.</strong> Is the stripped column-1 pattern symmetric or directed, does width packing close the right-margin gap, and do labels obey normal word grammar?</p>
+<p><strong>Method.</strong> Quasi-independence statistic with skewed controls; Model13 trained on 99 pages, tuned on 46, scored on 52; label classifiers on same-folio referents.</p>
+<p><strong>Found.</strong> Cross-scribe pattern is symmetric (sym +0.537) with directed part gone (asym -0.010). Model13 reaches 22.2% against real 23.4% on the right-margin measure. Same-folio nymph/tub labels do not separate (AUC 0.431). And 1 further test.</p>
+<p><strong>Standing.</strong> Corrects section 49: Stage 44C’s “0.33x” jump after drawing cuts was Simpson’s paradox. Otherwise not stated.</p>
+<p><em>Report lines: 3154-3183</em></p>
+<h3 id="51-stage-46-other-agent-model14-4-scale-blind-detector-medieval-benchmark-jar-labels">51. Stage 46 (other agent): Model14, 4-scale blind detector, medieval benchmark, jar labels</h3>
+<p><strong>Asked.</strong> What separates real text from the best model at word, line, paragraph and page scale, and do real Latin manuscripts share the column-1 order?</p>
+<p><strong>Method.</strong> Page-grouped cross-validated classifiers (area under curve, AUC) real versus Model14; exact 12-class column-1 benchmark on 28 Latin manuscripts, Dante and simulations.</p>
+<p><strong>Found.</strong> Real versus Model14 AUC 0.591 (word), 0.643 (line), 0.682 (paragraph), 0.777 (page); page vocabulary the main gap. No Latin manuscript or Dante shows the column-1 off-diagonal pattern. And 2 further tests (jar labels, outlier folios).</p>
+<p><strong>Standing.</strong> Not stated; page-scale claims reviewed in section 57 (stand); “islands of language B” not shown.</p>
+<p><em>Report lines: 3184-3249</em></p>
+<h3 id="52-stage-47-other-agent-model15-page-scale-frontier-labels-non-q-currier-b-islands">52. Stage 47 (other agent): Model15 page-scale frontier, labels, non-q Currier-B islands</h3>
+<p><strong>Asked.</strong> Can page-level vocabulary mechanisms close the page-scale detector gap, and do labels or Currier-A folios show hidden structure?</p>
+<p><strong>Method.</strong> Model15 tuned on 46 pages, scored on 52 with 5 detector scales; substitution tests on labels; classifiers on Currier-A paragraphs.</p>
+<p><strong>Found.</strong> Page AUC falls from 0.883 (gen8) to 0.776 (Model14) to 0.714 (Model15), at a cost of 3 scorecard hits (44 to 41 of 49). Labels do not reduce to prose by p/f-to-t/k (15.2% against 56.5% for body). Currier A has an -ey paragraph axis.</p>
+<p><strong>Standing.</strong> Not stated; island claims later “not shown” (section 57).</p>
+<p><em>Report lines: 3250-3278</em></p>
+<h3 id="53-stage-48-other-agent-model16-island-anatomy-page-zipf-comparison">53. Stage 48 (other agent): Model16, island anatomy, page Zipf comparison</h3>
+<p><strong>Asked.</strong> Can a Dirichlet-Zipf page model remove the paragraph-opener gap, which scribes’ habits sit in the islands, and how does page word-frequency compare with other texts?</p>
+<p><strong>Method.</strong> Model16 on the same 99/46/52 page split; 3-way scribe classifier on f58 and jar pages; page frequency statistics against Dante, Latin and recipe texts.</p>
+<p><strong>Found.</strong> Paragraph AUC falls 0.690 to 0.597; page AUC rises 0.714 to 0.731. Real page statistics match Dante’s closely (TTR 0.754 and 0.752; hapax share 0.839 and 0.842).</p>
+<p><strong>Standing.</strong> Not stated; island classification later weakened (section 57: scribe and section leak into the score).</p>
+<p><em>Report lines: 3279-3314</em></p>
+<h3 id="54-stage-49-other-agent-model17-pitman-yor-reuse-and-manuscript-registry-map">54. Stage 49 (other agent): Model17 Pitman-Yor reuse and manuscript registry map</h3>
+<p><strong>Asked.</strong> Does a Pitman-Yor vocabulary-reuse model close the paragraph and page gaps, and what does a whole-manuscript language-B score map show?</p>
+<p><strong>Method.</strong> Model17 scored on 52 pages with paired within-page label-swap ceilings; 3-way classifier applied to every folio.</p>
+<p><strong>Found.</strong> Paragraph AUC 0.569 (swap ceiling 0.528), page AUC 0.711; 44 of 49 measures matched; right-margin measure 21.0% against real 23.4%.</p>
+<p><strong>Standing.</strong> Reviewed in section 57: paragraph gain “not an improvement that can be seen” (seed spread plus or minus 0.048); page 0.711 stands; “44 of 49 says little”; islands not shown.</p>
+<p><em>Report lines: 3315-3345</em></p>
+<h3 id="55-stage-50-other-agent-column-1-repulsion-and-a-q-hub-mechanism">55. Stage 50 (other agent): Column-1 repulsion and a q-hub mechanism</h3>
+<p><strong>Asked.</strong> What generates the symmetric column-1 pattern inside paragraphs?</p>
+<p><strong>Method.</strong> Within-paragraph permutations, drop-one-class ablation, spectral analysis, and forward models fitted on one scribe and tested zero-shot on another.</p>
+<p><strong>Found.</strong> Dropping q alone collapses the pattern (sym +0.169, not significant); a 2-parameter q-hub model transfers scribe 1 to 2 at rho +0.422.</p>
+<p><strong>Standing.</strong> Narrowed in section 57: significance on held-out pages p = 0.17 to 0.25; “pattern gone two lines apart” wrong; q-hub “not shown”; transfer figure is a table-to-table correlation, text generated recovers 7%.</p>
+<p><em>Report lines: 3346-3366</em></p>
+<h3 id="56-stage-51-other-agent-supra-page-scaling-topic-networks-closure-scans">56. Stage 51 (other agent): Supra-page scaling, topic networks, closure scans</h3>
+<p><strong>Asked.</strong> Does the manuscript show order above the page: unevenness, shared topic vocabulary across folios, internal closure spacing?</p>
+<p><strong>Method.</strong> Fano and burstiness against Model17 and 11 corpora; neighbour-folio vocabulary sharing and word networks with permutation nulls; closure-score autocorrelation.</p>
+<p><strong>Found.</strong> Real language B shows 3.5 times the Fano excess (+0.376 against +0.106) and 4.7 times the burstiness of Model17; neighbouring folios share vocabulary (adj_ex +0.0273 in 95 plant pages).</p>
+<p><strong>Standing.</strong> Not held as worded: section 57 says “above the page” and topics are not shown, and the network figures are unstable.</p>
+<p><em>Report lines: 3367-3389</em></p>
+<h3 id="57-stage-52-do-neighbouring-pages-share-particular-words-or-only-habits-with-review-of-stages-49-to-51">57. Stage 52: Do neighbouring pages share particular words, or only habits? (with review of Stages 49 to 51)</h3>
+<p><strong>Asked.</strong> Do nearby pages share rare words beyond what shared habits of form give?</p>
+<p><strong>Method.</strong> Rare words (on exactly two pages) dealt out 1,000 times keeping page size or each page’s form habits, by leaf, facing page, sheet and quire; calibrated on made-up text and checked on copied Latin.</p>
+<p><strong>Found.</strong> Nearby pages share rare words (641 against 609 by size) but habits account for it. Two sides of a leaf: 82 against 62, undecided (second transliteration 76 against 68). Facing pages 17 against 26. Latin has 344 against 192.</p>
+<p><strong>Standing.</strong> Stands; also withdraws or narrows most Stage 49 to 51 claims (table in Part 1).</p>
+<p><em>Report lines: 3390-3558</em></p>
+<h3 id="58-stage-53-does-the-text-use-its-words-again-or-only-its-forms">58. Stage 53: Does the text use its words again, or only its forms?</h3>
+<p><strong>Asked.</strong> Inside a page, are rare words or only forms (opening and ending) re-used from nearby text?</p>
+<p><strong>Method.</strong> Four counts on 172 pages dealt out 1,000 times keeping forms, against two generators and copied Latin.</p>
+<p><strong>Found.</strong> Both copies of twice-written words on one page 72 against 57 expected; generators give 234 to 295. A look-alike right next to a word: 661 against 596. Faint page families of look-alikes: 2,117 against 1,957.</p>
+<p><strong>Standing.</strong> Stands with review changes: near miss on one count; “forms come round again, words mostly do not”. Generators’ copying judged the fault.</p>
+<p><em>Report lines: 3561-3733</em></p>
+<h3 id="59-stage-54-generator-rebuilt-on-re-using-endings-not-copying-words">59. Stage 54: Generator rebuilt on re-using endings, not copying words</h3>
+<p><strong>Asked.</strong> Does a generator that takes only a word’s ending from earlier text beat gen8?</p>
+<p><strong>Method.</strong> “Lean” generator and refitted gen8 fitted on 95 pages and scored once on 50 held pages with 49 measures plus 6 measures of re-use.</p>
+<p><strong>Found.</strong> Pass mark failed (33 against 35 of 49); fitting recipe noisy (logged fits flatter 2 to 4 times). Ending re-use fixes rare-word repeat (0.077 against real 0.072) but common words gather 1.00 against real 1.19.</p>
+<p><strong>Standing.</strong> Pass mark failed; gen8 remains reference. Old “43 of 49” is 35 to 36 on never-scored pages.</p>
+<p><em>Report lines: 3736-3886</em></p>
+<h3 id="60-stage-55-what-makes-words-gather-on-a-page-beyond-openings-and-endings">60. Stage 55: What makes words gather on a page beyond openings and endings?</h3>
+<p><strong>Asked.</strong> Does taking a wider form (ending, tall glyph, run of e) from an earlier word make common words gather as in the real text?</p>
+<p><strong>Method.</strong> “Core” generator against lean, gen8 and words alone, with a mended fit, scored on held pages by pre-set questions Q1 to Q3.</p>
+<p><strong>Found.</strong> No better than the ending alone; Q2 failed (1.47). Gain mostly the source word written again. Real unevenness over page size 1.58; every generator 1.15 to 1.25.</p>
+<p><strong>Standing.</strong> Pass mark failed; gen8 stays reference (37 to 38 of 49 against 28 to 33). Fit still unstable.</p>
+<p><em>Report lines: 3889-4037</em></p>
+<h3 id="61-stage-56-a-battery-of-nine-measurements-on-one-shared-base">61. Stage 56: A battery of nine measurements on one shared base</h3>
+<p><strong>Asked.</strong> With no fitting, what do page-to-page differences consist of?</p>
+<p><strong>Method.</strong> Nine parallel measurements on 21 reference texts, each re-counted and then reviewed; main one: gathering by word frequency.</p>
+<p><strong>Found.</strong> Gathering is flat across frequency (slope -0.03, -0.10 to +0.04) against copying -0.26 and Latin -0.21. Openings and endings lean alike (0.35 and 0.42). Two sides of a leaf share about half a page’s leaning.</p>
+<p><strong>Standing.</strong> Five of nine registered rules void; findings stand as measurements. Section 63 corrects Stage 57 follow-ups.</p>
+<p><em>Report lines: 4040-4241</em></p>
+<h3 id="62-stage-57-other-agent-one-curve-of-likeness-in-writing-order-or-nested-scales">62. Stage 57 (other agent): One curve of likeness in writing order, or nested scales?</h3>
+<p><strong>Asked.</strong> Does one fading rate in writing order explain line decay, leaf sharing and quire likeness?</p>
+<p><strong>Method.</strong> Form agreement on a common within-quire baseline across eight physical relations; two-rate versus one-rate fits scored on half the sheets.</p>
+<p><strong>Found.</strong> Leaf +2.28, same-face sheet +2.09, opposite-face sheet +1.38 against facing page +0.05. Two-scale model cuts error 28.7% (ZL).</p>
+<p><strong>Standing.</strong> Corrected in section 63: pooled figures right, conclusions overstated; 3 of 4 registered gates void; “dead zero” facing page not general.</p>
+<p><em>Report lines: 4244-4307</em></p>
+<h3 id="63-stage-58-stage-57-checked-a-generator-built-on-a-leaning-alone">63. Stage 58: Stage 57 checked; a generator built on a leaning alone</h3>
+<p><strong>Asked.</strong> Do Stage 57 and the cipher “pincer” claim hold, and can a generator built only on a leaning (T2) pass?</p>
+<p><strong>Method.</strong> Group-by-group recounts and two reviews; T2 with 13 feature families at quire, sheet, leaf, page and line levels, fitted in two folds, 12 counts.</p>
+<p><strong>Found.</strong> Leaf-sheet finding stands; pincer against ciphers does not hold. T2 matched 7 of 12 in each fold (gen8 5 and 4), failed twice. It writes longer words (5.14 against 4.89).</p>
+<p><strong>Standing.</strong> Pass mark failed. Withdrawn: “leaning on combinations” and “one set of sizes wrong” (section 65).</p>
+<p><em>Report lines: 4310-4509</em></p>
+<h3 id="64-stage-59-what-comes-back-on-a-page-beyond-a-leaning-on-features">64. Stage 59: What comes back on a page beyond a leaning on features</h3>
+<p><strong>Asked.</strong> Is the leftover gathering of common words copying, content, or something else?</p>
+<p><strong>Method.</strong> Six measurements; an engine fits each page’s leaning on half the lines and predicts the other half, against known-make texts.</p>
+<p><strong>Found.</strong> Page-held leaning gives at most about 60% of gathering. Real same-word ratio 1.110 against 1.00 to 1.07 for features-only texts; rarer words about a quarter more often, not 2 to 6 times as copying gives.</p>
+<p><strong>Standing.</strong> Corrects section 63’s “particular words coming back”; “local echo” draft withdrawn; several registered readings void.</p>
+<p><em>Report lines: 4512-4623</em></p>
+<h3 id="65-stage-60-generator-with-stage-58s-three-faults-mended">65. Stage 60: Generator with Stage 58’s three faults mended</h3>
+<p><strong>Asked.</strong> Does T3 (offsets, quick line-to-line part, sizes by language) pass where T2 failed?</p>
+<p><strong>Method.</strong> Same two-fold fit, rehearsal on its own kind of text, 17 counts and 49-measure scorecard.</p>
+<p><strong>Found.</strong> Pass mark void (refit on own text fails). T3 matches 11 of 17 in each fold (T2 9; gen8 4 and 5); scorecard 39 and 36 against gen8 39 and 39. Gathering 0.091 and 0.093 against real 0.109.</p>
+<p><strong>Standing.</strong> Withdraws Stage 58’s “one set of sizes wrong”; same word four or more lines apart (1.081, 1.066) not mended.</p>
+<p><em>Report lines: 4626-4743</em></p>
+<h3 id="66-stage-61-other-agent-the-word-level-part-beyond-the-13-feature-families">66. Stage 61 (other agent): The word-level part beyond the 13 feature families</h3>
+<p><strong>Asked.</strong> Does a word-level excess remain beyond T3 and a stronger feature leaning?</p>
+<p><strong>Method.</strong> Same word 4 or more lines apart on 172 pages against 6 seeds of T3, a 1.5-times control and planted-word texts, by group and frequency band.</p>
+<p><strong>Found.</strong> Real 1.0655 (1.014 to 1.121) against 0.984 to 1.002; clear in B recipes (1.085) and B bathing (1.049), not B plants (0.875).</p>
+<p><strong>Standing.</strong> Pooled yes; leaf word-sharing void. Section 67 says the recipes lead is a Quire 20 sheet shift; section 68 says word-level remainder not established.</p>
+<p><em>Report lines: 4747-4812</em></p>
+<h3 id="67-stage-62-the-sticky-words-and-a-shift-between-sheets-of-quire-20">67. Stage 62: The “sticky” words and a shift between sheets of Quire 20</h3>
+<p><strong>Asked.</strong> Are the words that come back in the recipes a vocabulary or subject?</p>
+<p><strong>Method.</strong> Roster tests and sheet-by-sheet ending counts, with whole-leaf pairings (10,395) as the fair shuffle.</p>
+<p><strong>Found.</strong> Outer sheet and innermost sheet write more -ey (0.205 and 0.171) and less -aiin (0.057 and 0.077) than the middle four; sheet-level co-movement +0.07 (chance). Odds about 1 in 33 (97.0%).</p>
+<p><strong>Standing.</strong> Stands for -ey and -aiin; a “rule inversion” and scribe change not shown; bathing/A plants open.</p>
+<p><em>Report lines: 4816-4886</em></p>
+<h3 id="68-stage-63-is-the-word-level-remainder-the-engine-holding-back-a-sheet-level-leaning">68. Stage 63: Is the word-level remainder the engine holding back a sheet-level leaning?</h3>
+<p><strong>Asked.</strong> Does centring the engine’s prior on sheet-mates remove the word-level remainder?</p>
+<p><strong>Method.</strong> Re-ran the far-line count with prior at zero, group-centred and sheet-centred against 8 text kinds, then reviewer controls and leave-one-sheet-out.</p>
+<p><strong>Found.</strong> Real 1.065 pooled falls to 1.024 centred; recipes 1.045 rests on sheet T_6 (1.009 without). A features-only text with varying sheet strength reaches the real figure.</p>
+<p><strong>Standing.</strong> Registered “word-level part remains” overturned by review: not established. Corrects sections 64 to 67.</p>
+<p><em>Report lines: 4890-4959</em></p>
+<h3 id="69-stage-64-does-sheet-to-sheet-variation-follow-the-stack-of-sheets-in-a-quire">69. Stage 64: Does sheet-to-sheet variation follow the stack of sheets in a quire?</h3>
+<p><strong>Asked.</strong> Do outer and inner sheets resemble each other, or does the leaning drift through the stack?</p>
+<p><strong>Method.</strong> Likeness on 13 features in seven quires with chance from re-pairing leaves; planted-structure gates.</p>
+<p><strong>Found.</strong> A sheet’s two leaves alike (+43.0 per 1,000, 99.5%). Outer-inner and drift gates void; effects of about 100 or about 40 per 1,000 per sheet or more are ruled out.</p>
+<p><strong>Standing.</strong> Leaf finding stands; stack effects not shown; sheet-strength question “not answerable this way”.</p>
+<p><em>Report lines: 4961-5020</em></p>
+<h3 id="70-stage-65-does-the-strength-of-the-sheet-level-leaning-vary-sheet-to-sheet">70. Stage 65: Does the strength of the sheet-level leaning vary sheet to sheet?</h3>
+<p><strong>Asked.</strong> Does the sheet-level leaning differ in strength between sheets?</p>
+<p><strong>Method.</strong> Weighted and unweighted spread of leaf-pair excess across 28 sheets against 42 one-strength generated texts, with planted variation as power check.</p>
+<p><strong>Found.</strong> Real +0.40 sd (p 0.302); planted variation seen in 0 of 6 texts at tau 0.5 and 1.5.</p>
+<p><strong>Standing.</strong> Cannot be told on this book; Stage 63’s varying-strength result stands as a possibility only; both gates void.</p>
+<p><em>Report lines: 5022-5079</em></p>
+<h2 id="published-proposals-drawings-labels-and-the-two-languages">Published proposals, drawings, labels and the two languages</h2>
+<p>Report sections 71 to 106.</p>
+<h3 id="71-stage-66-published-text-making-proposals-and-plant-drawings">71. Stage 66: Published text-making proposals, and plant drawings</h3>
+<p><strong>Asked.</strong> Does any published proposal (Timm and Schinner, Rugg, Naibbe cipher) reproduce the study’s findings; does leaning follow plant drawings?</p>
+<p><strong>Method.</strong> Each proposal re-implemented and scored on T3’s card; 111 plant pages coded blind for drawn looks.</p>
+<p><strong>Found.</strong> Proposals match 2 to 5 of 17 counts, 10 to 15 of 49 measures (T3: 11, 39). Drawn-look test -18.7 per 1,000, 12.5% below chance.</p>
+<p><strong>Standing.</strong> Stands; look-tie not shown at about four times the sheet level.</p>
+<p><em>Report lines: 5080-5142</em></p>
+<h3 id="72-stage-67-do-drawings-that-look-alike-to-a-vision-model-write-alike">72. Stage 67: Do drawings that look alike to a vision model write alike?</h3>
+<p><strong>Asked.</strong> Do plant pages with alike masked drawings (DINOv2 vision model) have alike text?</p>
+<p><strong>Method.</strong> Image likeness against text-feature agreement, drawings shuffled within group and quire; open search of 711 analyses, one test frozen on held-out half.</p>
+<p><strong>Found.</strong> r +0.011, 21% below chance; registered test VOID (power one text short). Best search result failed held-out (r +0.023).</p>
+<p><strong>Standing.</strong> No tie found; only a strong tie was detectable.</p>
+<p><em>Report lines: 5143-5193</em></p>
+<h3 id="73-stage-68-do-glyphs-beside-a-drawn-part-depend-on-the-part">73. Stage 68: Do glyphs beside a drawn part depend on the part?</h3>
+<p><strong>Asked.</strong> Does the glyph opening the word after a drawing break depend on the part drawn (stem, flower, leaf)?</p>
+<p><strong>Method.</strong> 306 agreed breaks on 52 pages, coder-named parts, shuffled within page; about ten checks.</p>
+<p><strong>Found.</strong> Registered test “shown” (99.6%; ch/sh 35% after stem, 14% after flower), but one root supplies 27 of 59 chi-square points.</p>
+<p><strong>Standing.</strong> Not established; due to page differences and where parts fall.</p>
+<p><em>Report lines: 5194-5246</em></p>
+<h3 id="74-stage-69-sharper-glyph-beside-drawing-test-graded-restart">74. Stage 69: Sharper glyph-beside-drawing test; graded restart</h3>
+<p><strong>Asked.</strong> Does the part drawn (HP) or the gap’s width (HG, “graded restart”: break acts as line edge scaled by width) govern what follows?</p>
+<p><strong>Method.</strong> Re-coded breaks (about 120 drawn elements), five registered contrasts with planted-tie power checks.</p>
+<p><strong>Found.</strong> All five lean the predicted way (81 to 93% below chance), none passes; four VOID on power. Wide gap ch/sh 0.15, narrow 0.29.</p>
+<p><strong>Standing.</strong> Both suggestive, not established; mostly width, not part.</p>
+<p><em>Report lines: 5247-5314</em></p>
+<h3 id="75-stage-70-text-aligned-to-page-images-graded-restart-on-measured-gaps">75. Stage 70: Text aligned to page images; graded restart on measured gaps</h3>
+<p><strong>Asked.</strong> Is boundary strength a continuous function of the measured gap between words?</p>
+<p><strong>Method.</strong> Kraken alignment on 69 plant pages (88.3% of boxes right); tie in bits between facing glyphs, tight vs wide halves of 3,388 spaces.</p>
+<p><strong>Found.</strong> Tight spaces tie more (+0.048 bits, 99.2%) but as a step, carried by y before ch/sh, gallows or q; without narrowest fifth 83.2%.</p>
+<p><strong>Standing.</strong> Graded restart not supported; tight-space tie stands, cause open.</p>
+<p><em>Report lines: 5315-5375</em></p>
+<h3 id="76-stage-71-two-kinds-of-space-gaps-in-the-band-of-the-letters-bodies">76. Stage 71: Two kinds of space? Gaps in the band of the letters’ bodies</h3>
+<p><strong>Asked.</strong> On fresh pages, does a tighter space mean more tied facing glyphs, and are tight spaces joins inside a word?</p>
+<p><strong>Method.</strong> Gaps re-measured in the letter-body band; tight vs wide halves on 7,583 fresh spaces, shuffled within line; four tests.</p>
+<p><strong>Found.</strong> Tie confirmed (+0.115 bits, 100%), resting on y before q/ch/sh. The “join” test measured word length (58% and 77% with length held).</p>
+<p><strong>Standing.</strong> Tie confirmed; “spaces are joins” not established; uncertain-space result not new.</p>
+<p><em>Report lines: 5376-5440</em></p>
+<h3 id="77-stage-72-a-ledger-of-bits">77. Stage 72: A ledger of bits</h3>
+<p><strong>Asked.</strong> How many bits per glyph does each source of context save on unseen sheets?</p>
+<p><strong>Method.</strong> One transformer per text, settings S0 to S8, real text against T3, Timm, Rugg, Naibbe, Latin and shuffles; 3 further checks.</p>
+<p><strong>Found.</strong> Word form 1.782; place in line 0.085; word before 0.066; page group about 0.060 (label worth at most 0.005); rest of line not resolved.</p>
+<p><strong>Standing.</strong> Sheet and distant-order readings VOID (controls failed); side count conjoint leaf +0.021.</p>
+<p><em>Report lines: 5441-5522</em></p>
+<h3 id="78-stages-73-to-75-physical-evidence-ink-handwriting-drawing-look">78. Stages 73 to 75: Physical evidence: ink, handwriting, drawing look</h3>
+<p><strong>Asked.</strong> Do ink, hand or paint show units of work (paragraph, line, drawing break, sheet)?</p>
+<p><strong>Method.</strong> Word darkness against position with shuffles and parchment tone removed; hand and paint likeness between a sheet’s leaves.</p>
+<p><strong>Found.</strong> Ink darkens into paragraph starts (+0.010); line-start effect is photographic; leaves share ink tone (z -4.7) but parchment grey as strongly (z -4.9).</p>
+<p><strong>Standing.</strong> Paragraph renewal stands; handwriting test VOID; sheet drawing style not shown.</p>
+<p><em>Report lines: 5523-5568</em></p>
+<h3 id="79-stage-76-the-sheet-and-order-at-a-distance-with-instruments-shown-able-to-see-them">79. Stage 76: The sheet and order at a distance, with instruments shown able to see them</h3>
+<p><strong>Asked.</strong> Does the conjoint leaf predict a page better than same-quire leaves; does earlier text’s order help?</p>
+<p><strong>Method.</strong> Count model with donor cache on 145 pages against planted T3 sheet levels; order by shuffle, Latin and Dante controls.</p>
+<p><strong>Found.</strong> C +0.0143 bits per glyph [+0.0091, +0.0193], not book-order nearness; order adds at most +0.0007 (Dante +0.0155).</p>
+<p><strong>Standing.</strong> Sheet effect stands; H2 (sheet as unit of work) about 60% to 70%.</p>
+<p><em>Report lines: 5569-5658</em></p>
+<h3 id="80-stage-77-do-zodiac-labels-count-days-mark-angles-or-carry-a-number">80. Stage 77: Do zodiac labels count days, mark angles or carry a number?</h3>
+<p><strong>Asked.</strong> Do the 299 zodiac labels carry a calendar position?</p>
+<p><strong>Method.</strong> Edit-distance likeness by index, angle, ring neighbours and ring order, against shuffles with planted-effect gates.</p>
+<p><strong>Found.</strong> Day count 86.8th percentile (80.9 after fixing two mis-indexed labels); angles 67.1; length rises round ring (rho +0.160, p 0.026) but fragile.</p>
+<p><strong>Standing.</strong> No calendar code at tested sizes; a small patchy code would be missed.</p>
+<p><em>Report lines: 5659-5719</em></p>
+<h3 id="81-stages-78-and-79-distilling-the-procedure-slot-machine-tables-families">81. Stages 78 and 79: Distilling the procedure: slot machine, tables, families</h3>
+<p><strong>Asked.</strong> How much of what a transformer knows about a word does a readable rulebook hold?</p>
+<p><strong>Method.</strong> 64-slot walk, head-plus-tail tables and 3 word families scored on unseen sheets; twin-text test; rule-written books on the 49-measure card.</p>
+<p><strong>Found.</strong> Slot walk within 0.03 bits of transformer (cipher +0.091); families leave 0.08 to 0.10 bits; rule books score 25 of 49 (T3 39).</p>
+<p><strong>Standing.</strong> Slot and family counts descriptive only (recovery gates failed); H3 about 55 to 60%.</p>
+<p><em>Report lines: 5720-5866</em></p>
+<h3 id="82-stage-80-the-page-dial-mix-of-word-families-shared-by-quire-and-sheet">82. Stage 80: The page dial: mix of word families shared by quire and sheet</h3>
+<p><strong>Asked.</strong> Is there a setting above the word (mix of word families, “the dial”) and do a sheet’s leaves share it?</p>
+<p><strong>Method.</strong> Ten-family model, mix updated word by word; D1 dial vs fixed mix, D2 conjoint vs same-quire donor; planted T3 and Timm controls.</p>
+<p><strong>Found.</strong> D1 +0.0274 bits per glyph, fixed quire mix alone +0.0192; D2 +0.0012. Copying-only Timm shows page “dial” +0.0618.</p>
+<p><strong>Standing.</strong> Setting exists, mostly quire-shared; page drift could be copying.</p>
+<p><em>Report lines: 5867-5933</em></p>
+<h3 id="83-stage-81-zodiac-labels-taken-apart-parts-against-place-page-and-figure">83. Stage 81: Zodiac labels taken apart: parts against place, page and figure</h3>
+<p><strong>Asked.</strong> Do label parts (head, middle, tail, family) count, mark angles, cycle, follow page text or the figure’s look?</p>
+<p><strong>Method.</strong> Labels parsed with ten-family tables; five registered tests with planted gates; post hoc endings by page order.</p>
+<p><strong>Found.</strong> Percentiles 93.7, 93.9, 21.5, 95.6, 58 (bar 97.5). Endings -al/-ar fall .48 to .10, -ey/-edy rise .00 to .40, Pisces to Sagittarius.</p>
+<p><strong>Standing.</strong> Figure test invalid and “steady turn” corrected in Section 85.</p>
+<p><em>Report lines: 5934-6022</em></p>
+<h3 id="84-stage-82-the-book-writer-rules-setting-and-copying-in-one-writer">84. Stage 82: The book writer: rules, setting and copying in one writer</h3>
+<p><strong>Asked.</strong> Is the procedure as stated enough to write the book?</p>
+<p><strong>Method.</strong> Whole writer fitted on learning half, books scored on the 49-measure card against T3 and ablations.</p>
+<p><strong>Found.</strong> 7 of 17 counts, 27 of 49 measures (T3 38); sheet excess +25.1 vs real +43.0; copying repeats rare words (29% vs 9.5%).</p>
+<p><strong>Standing.</strong> Not enough yet; copying as written is the wrong mechanism.</p>
+<p><em>Report lines: 6023-6099</em></p>
+<h3 id="85-stage-83-labels-of-the-whole-book-as-one-stream">85. Stage 83: Labels of the whole book as one stream</h3>
+<p><strong>Asked.</strong> Does the zodiac label shift recur elsewhere; does a figure’s look match its label?</p>
+<p><strong>Method.</strong> Five tests over 721 labels in four sets; directed page-order re-count; nymph-cell check.</p>
+<p><strong>Found.</strong> Zodiac endings change once, between Cancer and Leo (99.8th percentile); tube labels 6.57 glyphs vs nymph 5.00; L1, L3, L4 void.</p>
+<p><strong>Standing.</strong> Figure test invalid (cells on wrong label); Stage 81 T6 and “steady turn” withdrawn.</p>
+<p><em>Report lines: 6100-6180</em></p>
+<h3 id="86-stage-84-is-the-setting-a-few-fixed-kinds-or-one-per-sheet">86. Stage 84: Is the setting a few fixed kinds, or one per sheet?</h3>
+<p><strong>Asked.</strong> Is the page setting a few fixed kinds recurring across sheets?</p>
+<p><strong>Method.</strong> “Kinds” vs “smooth” models on half pages of 95 language-A plant pages, against planted kind, drift and no-setting books.</p>
+<p><strong>Found.</strong> Real D -0.0018 to -0.0033, never read as kinds (planted 30 of 30); own sheet’s other pages +0.0063, quire’s other sheets -0.0029.</p>
+<p><strong>Standing.</strong> “Not fixed kinds” stands; registered test void; “varies smoothly” withdrawn.</p>
+<p><em>Report lines: 6181-6246</em></p>
+<h3 id="87-stage-85-zodiac-figure-against-its-label-nymphs-and-labels-marked-by-eye">87. Stage 85: Zodiac figure against its label, nymphs and labels marked by eye</h3>
+<p><strong>Asked.</strong> Does any part of a zodiac label follow how its nymph looks (vision model, headdress, clothing)?</p>
+<p><strong>Method.</strong> 298 marked nymphs, cells cut round the nymph; look and attribute likeness against label parts, shuffled within ring.</p>
+<p><strong>Found.</strong> Look 11.6th percentile, attributes 52.1st (registered tests void); with every nymph headdress tie seen 92 of 100, real 65th.</p>
+<p><strong>Standing.</strong> Nothing follows the nymph; a negative lead (z -2.76) unconfirmed.</p>
+<p><em>Report lines: 6247-6332</em></p>
+<h3 id="88-stage-86-does-a-sheets-setting-drift-from-the-sheet-before-it">88. Stage 86: Does a sheet’s setting drift from the sheet before it?</h3>
+<p><strong>Asked.</strong> Does a sheet’s family-mix setting lean on the previous sheet or start afresh?</p>
+<p><strong>Method.</strong> Donor-sheet gains on 24 sheets against planted AFRESH, DRIFT, QUIRE-HELD and NOTHING books.</p>
+<p><strong>Found.</strong> Same-quire statistic 92nd percentile; no drift book as low as the real one (0 of 56, 1 of 68); likeness sits in quire B (67th without it).</p>
+<p><strong>Standing.</strong> Drift excluded; quire sharing neither shown nor excluded; registered statistics VOID.</p>
+<p><em>Report lines: 6333-6442</em></p>
+<h3 id="89-stage-87-pharma-plant-parts-against-their-labels">89. Stage 87: Pharma plant parts against their labels</h3>
+<p><strong>Asked.</strong> Does a pharma label follow the kind of plant part drawn, or its look?</p>
+<p><strong>Method.</strong> Two marking passes on 15 pages (179 plants); registered kind test with tie-error planting; leak check on look cells.</p>
+<p><strong>Found.</strong> Kind test 85th percentile (77th length held), lean in one row of f99v; look test unaskable (30 of 40 seen, 32 needed).</p>
+<p><strong>Standing.</strong> Not shown; sees only ties in most labels, on two pages.</p>
+<p><em>Report lines: 6443-6537</em></p>
+<h3 id="90-stage-88-the-book-writer-repaired">90. Stage 88: The book writer repaired</h3>
+<p><strong>Asked.</strong> How much of the gap to the hand-built imitation do the proposed repairs close?</p>
+<p><strong>Method.</strong> Versions scored on the 49-measure card on both halves, plus a swap of halves and a classifier.</p>
+<p><strong>Found.</strong> Registered writer 31 of 49 (all repairs 35 on test half); swap gain +3.6 one way, -0.3 the other.</p>
+<p><strong>Standing.</strong> Repairs do not generalise; two are faulty as coded; page make-up (language) is missing.</p>
+<p><em>Report lines: 6538-6630</em></p>
+<h3 id="91-stage-89-the-zodiac-against-things-outside-itself">91. Stage 89: The zodiac against things outside itself</h3>
+<p><strong>Asked.</strong> Do zodiac labels key the star paragraphs, follow medieval degree tables, position or neighbours?</p>
+<p><strong>Method.</strong> 17 primary tests, statistics frozen on planted worlds, 10,000 re-arrangements.</p>
+<p><strong>Found.</strong> Star paragraphs 30th percentile; tables 4 to 88; headdress vs degrees 99.2 then 97.25; near-identical neighbours 17 vs 8.7 (unregistered).</p>
+<p><strong>Standing.</strong> Nothing outside explains labels; headdress withdrawn; neighbour pairing a lead only.</p>
+<p><em>Report lines: 6631-6723</em></p>
+<h3 id="92-stage-90-a-writer-for-the-zodiacs-labels-and-its-rules-worth">92. Stage 90: A writer for the zodiac’s labels, and its rules’ worth</h3>
+<p><strong>Asked.</strong> What least set of book rules writes the zodiac rings, and how much of a label does each explain?</p>
+<p><strong>Method.</strong> Six-move price list on pages left out; 200 written zodiacs against nine measures.</p>
+<p><strong>Found.</strong> Rules save 0.6 of 17.4 bits per label; labels’ own habits save 1.9; writer misses 5 of 9 (o-initial 0.20 to 0.31 vs 0.76).</p>
+<p><strong>Standing.</strong> Book’s rules do not write the labels; “16.7 bits left” describes the rules only.</p>
+<p><em>Report lines: 6724-6799</em></p>
+<h3 id="93-stage-91-the-book-writer-given-each-pages-language">93. Stage 91: The book writer given each page’s language</h3>
+<p><strong>Asked.</strong> Does telling the writer each page’s language (A or B) close its gap?</p>
+<p><strong>Method.</strong> Quire mixes taken by language vs not, two-way split, 20 books a version.</p>
+<p><strong>Found.</strong> Gap recovered 0.38 to 0.57 and 0.39 to 0.60; 49-measure card unmoved (+0.2, -0.9); imitation 1.03.</p>
+<p><strong>Standing.</strong> No mix of the ten families can close it; languages differ inside families.</p>
+<p><em>Report lines: 6800-6860</em></p>
+<h3 id="94-stage-92-the-book-writer-with-tables-by-language">94. Stage 92: The book writer with tables by language</h3>
+<p><strong>Asked.</strong> Do separate tables of word pieces per language lower the cost of held-out real words?</p>
+<p><strong>Method.</strong> Tables by language vs shared, both split directions, with planted, dealt-language and written-book controls.</p>
+<p><strong>Found.</strong> Gain +0.142 and +0.098 bits a word; dealt languages about nothing; kind-of-page tables add +0.087 and +0.061.</p>
+<p><strong>Standing.</strong> “Stock of words”, “one system two settings”, “by language” and “ends of the word” readings withdrawn.</p>
+<p><em>Report lines: 6861-6949</em></p>
+<h3 id="95-stage-93-are-the-zodiacs-labels-words-of-the-books-kind">95. Stage 93: Are the zodiac’s labels words of the book’s kind?</h3>
+<p><strong>Asked.</strong> Are zodiac labels built in the book’s slots from tables of their own, or another make?</p>
+<p><strong>Method.</strong> T-own, T-held slot models vs glyph model (D, S) against matched rulers and planted makes; two reviews.</p>
+<p><strong>Found.</strong> T-held 15.31 vs glyph model 15.25 bits a label; own habits worth 1.96 bits.</p>
+<p><strong>Standing.</strong> Registered “not settled”; post hoc not shown of another make; D and S readings withdrawn.</p>
+<p><em>Report lines: 6950-7061</em></p>
+<h3 id="96-stage-94-whose-tables-scribe-kind-of-page-or-part-of-the-book">96. Stage 94: Whose tables: scribe, kind of page, or part of the book?</h3>
+<p><strong>Asked.</strong> Where they part, do tables follow scribe, kind of page, or part of the book?</p>
+<p><strong>Method.</strong> T1 (language B plant sheets) and T2 (language A) against planted books and floors.</p>
+<p><strong>Found.</strong> T1 +0.169 (error 0.010) vs bar 0.081: not a scribe’s habit; part-of-book books give +0.20 to +0.26.</p>
+<p><strong>Standing.</strong> “Kind of page” withdrawn; kind vs part open; language A not shown.</p>
+<p><em>Report lines: 7062-7133</em></p>
+<h3 id="97-stage-95-how-far-down-does-the-tree-of-settings-go">97. Stage 95: How far down does the tree of settings go?</h3>
+<p><strong>Asked.</strong> Do the quire and the sheet have tables of their own below the kind of page?</p>
+<p><strong>Method.</strong> Extra level counted on quire, other leaf and own-leaf back sources; floors from planted books.</p>
+<p><strong>Found.</strong> Quire +0.006 bits a word; other leaf +0.083 (error 0.013) vs bar 0.104; nearer pages on other sheets teach nothing.</p>
+<p><strong>Standing.</strong> Registered “not shown”; post hoc the figure is the sheet’s own; two readings withdrawn.</p>
+<p><em>Report lines: 7134-7196</em></p>
+<h3 id="98-stage-96-a-stock-of-words-or-a-way-of-spelling-known-texts">98. Stage 96: A stock of words, or a way of spelling? Known texts</h3>
+<p><strong>Asked.</strong> Can Stage 92’s signatures tell a difference of subject from one of spelling in real texts?</p>
+<p><strong>Method.</strong> Latin, Korean, Vietnamese and Dante contrasts laid out like the manuscript; signatures s1, s2, s4.</p>
+<p><strong>Found.</strong> Signatures overlap; first glyph’s share is 0.36 and 0.37 for the languages vs at most 0.12 in 12 known contrasts.</p>
+<p><strong>Standing.</strong> Registered result nothing; Stage 92 “stock of words” sentence withdrawn.</p>
+<p><em>Report lines: 7197-7272</em></p>
+<h3 id="99-stage-97-whose-tables-are-the-zodiac-labels-own">99. Stage 97: Whose tables are the zodiac labels’ own?</h3>
+<p><strong>Asked.</strong> Which source (jar, other, bathing labels, ring text, paragraph first lines) shares the zodiac labels’ tables?</p>
+<p><strong>Method.</strong> Tables from each source against sixty matched ordinary-word draws, planted worlds, review.</p>
+<p><strong>Found.</strong> Jar labels +0.935 bits (4.3 ruler sd), reverse +0.767; ring text +0.757; first lines -0.417.</p>
+<p><strong>Standing.</strong> Pair result registered; “not labelling’s in general” withdrawn; margin later reduced (Section 106).</p>
+<p><em>Report lines: 7273-7363</em></p>
+<h3 id="100-stage-98-a-mark-set-before-the-word-or-a-word-picked-for-how-it-begins">100. Stage 98: A mark set before the word, or a word picked for how it begins?</h3>
+<p><strong>Asked.</strong> At line starts, is a glyph set before an ordinary word (head) or is the word chosen for its first glyph?</p>
+<p><strong>Method.</strong> Head vs Fit models, H-F over line-first words, both split directions.</p>
+<p><strong>Found.</strong> H-F -0.210 and -0.216; language B -0.471 and -0.338, language A +0.132 and +0.005.</p>
+<p><strong>Standing.</strong> “Chosen” does not exclude a head; two earlier wordings withdrawn; rare-word test not shown.</p>
+<p><em>Report lines: 7364-7433</em></p>
+<h3 id="101-stage-99-is-there-an-order-among-the-sheets">101. Stage 99: Is there an order among the sheets?</h3>
+<p><strong>Asked.</strong> Is there an order of sheets in which neighbours are alike?</p>
+<p><strong>Method.</strong> Half-sheet agreement statistic on planted books with and without drift.</p>
+<p><strong>Found.</strong> Statistic exceeded 95% with no order at all; planted order recovered only 0.09 and 0.51.</p>
+<p><strong>Standing.</strong> Parked before any real count; untested.</p>
+<p><em>Report lines: 7434-7449</em></p>
+<h3 id="102-stage-100-is-the-front-of-the-word-where-the-divisions-differ-arabic-hebrew-hindi">102. Stage 100: Is the front of the word where the divisions differ? Arabic, Hebrew, Hindi</h3>
+<p><strong>Asked.</strong> Do the two languages differ at the first glyph more than known contrasts do?</p>
+<p><strong>Method.</strong> Plain glyph model gain F on 12 known contrasts plus Arabic, Hebrew, Hindi; second transliteration.</p>
+<p><strong>Found.</strong> Languages F 0.227 and 0.242 vs at most 0.10; Arabic/Hebrew subjects 0.002 to 0.028; Arabic article off reaches 0.165 (half) to 0.406 (all).</p>
+<p><strong>Standing.</strong> Front excess stands; subject does not explain it, a convention could.</p>
+<p><em>Report lines: 7450-7526</em></p>
+<h3 id="103-stage-101-the-zodiac-scribes-pages-a-part-the-models-never-read">103. Stage 101: The zodiac scribe’s pages, a part the models never read</h3>
+<p><strong>Asked.</strong> Is the zodiac scribe’s text language A’s, B’s, or something else?</p>
+<p><strong>Method.</strong> X-own, X-A, X-B on 26 pages against forty blocks each of A and B.</p>
+<p><strong>Found.</strong> A’s tables serve it at -0.103, below every A block; T -0.104 falls between the languages; his kinds teach each other 0.35 to 0.55.</p>
+<p><strong>Standing.</strong> “Third setting” withdrawn as a claim about tables; a narrow list gives the same.</p>
+<p><em>Report lines: 7527-7592</em></p>
+<h3 id="104-stage-102-do-the-glyphs-look-like-a-known-script-a-look-not-a-test">104. Stage 102: Do the glyphs look like a known script? A look, not a test</h3>
+<p><strong>Asked.</strong> Do the glyph shapes resemble any of 16 known scripts?</p>
+<p><strong>Method.</strong> Edge distance between pen crops (18 glyphs) and type letters of the scripts, 200 re-drawings.</p>
+<p><strong>Found.</strong> Glagolitic nearest but first in only 126 of 200; Tengwar sixth, never first; Arabic 13th, Hebrew 16th.</p>
+<p><strong>Standing.</strong> No script nearest by the registered rule; pen-against-type unchecked.</p>
+<p><em>Report lines: 7593-7661</em></p>
+<h3 id="105-stage-103-is-bs-stock-of-words-as-with-the-front-written-otherwise">105. Stage 103: Is B’s stock of words A’s with the front written otherwise?</h3>
+<p><strong>Asked.</strong> Can one language’s words come from the other’s by one change at the front more than at the end?</p>
+<p><strong>Method.</strong> FRONT and BACK change models, D = C_F less C_B, planted sets, Arabic and Latin controls.</p>
+<p><strong>Found.</strong> D +0.14, +0.11 (B from A), +0.26 (A from B); two halves of one language reach +0.24; a quarter-strength front gives these.</p>
+<p><strong>Standing.</strong> Not shown, not evidence against; Stage 100 holds; “two ways of writing the front” withdrawn.</p>
+<p><em>Report lines: 7662-7756</em></p>
+<h3 id="106-stage-104-the-zodiacs-labels-read-against-their-own-scribes-text">106. Stage 104: The zodiac’s labels read against their own scribe’s text</h3>
+<p><strong>Asked.</strong> How much of the zodiac labels’ own tables is their scribe’s part of the book?</p>
+<p><strong>Method.</strong> X against rulers H (his 14 other pages) and H2 (all his text), mirror and planted worlds.</p>
+<p><strong>Found.</strong> His text teaches 0.959 of 1.729 bits; jar labels +0.935 vs H mean +0.688 (above) but inside H2 (9 of 60 as high).</p>
+<p><strong>Standing.</strong> Stage 97 margin mostly ruler; “way of making labels” withdrawn.</p>
+<p><em>Report lines: 7757-7868</em></p>
+<h2 id="glyphs-the-generator-the-learning-curve-ciphers-and-the-hand">Glyphs, the generator, the learning curve, ciphers and the hand</h2>
+<p>Report sections 107 to 133. Entries F1 to F12 are a parallel series run by another AI assistant and audited in part afterwards.</p>
+<h3 id="107-carbons-five-hypotheses-audited-another-models-five-claims-checked-before-use">107. Carbon’s five hypotheses audited: Another model’s five claims, checked before use</h3>
+<p><strong>Asked.</strong> Do five hypotheses (E to A, B, C, D) reported by another model (“Carbon”) stand as it worded them?</p>
+<p><strong>Method.</strong> Two mid-tier reviewers, each with their own code, re-derived the figures and checked the nulls, gates and order of work; the audits were not themselves re-counted.</p>
+<p><strong>Found.</strong> “None of the five stands as Carbon worded it”: its numbers reproduce but its readings go beyond them. E (script is featural) not shown; A numbers stand, lexical part not; B only “not detected”; C open; D “pincer closed” not shown (statistic changed three times after the manuscript’s score was seen).</p>
+<p><strong>Standing.</strong> Entered in the ledger as one reviewer’s count; the odds of a cipher left unchanged, tight-space question left open.</p>
+<p><em>Report lines: 7869-7911</em></p>
+<h3 id="108-stage-105-do-glyphs-that-share-pen-strokes-behave-alike">108. Stage 105: Do glyphs that share pen strokes behave alike?</h3>
+<p><strong>Asked.</strong> Do glyphs that look alike (share strokes in a hand-written table) share distributions, and is that evidence of a designed script?</p>
+<p><strong>Method.</strong> Hold-out prediction of 17 plain glyphs from their look-alikes, against 2,000 shuffled tables, with planted worlds, two stroke tables and a review.</p>
+<p><strong>Found.</strong> Look-alikes behave alike (table S2 beats 99.8% of shuffles), carried by the i-run glyphs and the four gallows (tall glyphs k t p f); p and f differ from k and t (cosine 0.85 to 0.94). A stroke acting alike across families: “not shown”, and the test could not have shown it at 17 glyphs.</p>
+<p><strong>Standing.</strong> Three first-reading statements corrected or withdrawn by the review (section 5); whether the script was designed from strokes is not answered.</p>
+<p><em>Report lines: 7912-8018</em></p>
+<h3 id="109-stage-106-what-zodiac-labels-and-jar-page-labels-share">109. Stage 106: What zodiac labels and jar-page labels share</h3>
+<p><strong>Asked.</strong> What do the zodiac’s labels (Z) and the plant-part labels on the jar pages (P) share: stock of names, pieces of names, or a way of building?</p>
+<p><strong>Method.</strong> Split the gain from one set teaching the other across four word slots (Shapley shares), against 60 ruler draws, with planted worlds, 12 label-set pairs and a review.</p>
+<p><strong>Found.</strong> P to Z: the two later slots give +0.21 bits a label where the zodiac scribe’s own words give -0.08 (none of 600 draws as high); Z to P: front and last slot. Not whole words in common (same gain on 253 labels P lacks); a stock of stems in common is not settled.</p>
+<p><strong>Standing.</strong> Several readings withdrawn (the “spread/one part” calls, “plant-part labels are a hub”); Stages 97 and 104 stand.</p>
+<p><em>Report lines: 8019-8179</em></p>
+<h3 id="110-stage-107-a-readable-writer-with-rules-of-the-line-added">110. Stage 107: A readable writer with rules of the line added</h3>
+<p><strong>Asked.</strong> Do five rules of the line, fitted on half the book, lift an imitation-text writer on the other half?</p>
+<p><strong>Method.</strong> Scored 20 books on 49 measures against the baseline writer, with two further sets of ten books, a review and a re-count.</p>
+<p><strong>Found.</strong> A small lift: about +3 to +4 of 49 measures forward (+3.55, +2.90, +4.60), about +1.5 swapped; the writer reaches 33 of 49 where the hand-built imitation T3 has 38. A page of it is as easy to tell from a real page as before.</p>
+<p><strong>Standing.</strong> Neither “rules lift the writer” (bar of +3 both ways) nor “no lift” met; no single rule shown to buy measures.</p>
+<p><em>Report lines: 8180-8297</em></p>
+<h3 id="111-stage-108-gallows-of-paragraph-opening-lines">111. Stage 108: Gallows of paragraph opening lines</h3>
+<p><strong>Asked.</strong> Are p and f (tall glyphs) just t and k dressed for a paragraph’s opening line?</p>
+<p><strong>Method.</strong> Counted words with each gallows in opening lines against other lines, by language, with planted worlds, a review and a re-count.</p>
+<p><strong>Found.</strong> No. Words with k or t are as common in opening lines as elsewhere (0.97) and words with p or f come on top (1.29). Separately, t gains on k in opening lines (odds x1.5), and nine tenths of the k/t choice is open to everything else.</p>
+<p><strong>Standing.</strong> Several findings “found, not registered” and “leads, not findings”; the readable writer’s opening lines are wrong in three named ways.</p>
+<p><em>Report lines: 8298-8467</em></p>
+<h3 id="112-stage-109-room-above-the-line">112. Stage 109: Room above the line</h3>
+<p><strong>Asked.</strong> Do tall glyphs follow empty space above a word (a word past the end of the line above)?</p>
+<p><strong>Method.</strong> Compared rates by place in the line with room versus under text, by character count and pixel boxes, with planted rivals for every answer.</p>
+<p><strong>Found.</strong> For t against k, no (-0.06). For p and f on language B pages, yes: about 8 words in 100 up to the line above’s end, 17 to 31 past it. On the first scribe’s plant pages, not settled.</p>
+<p><strong>Standing.</strong> Corrected by Stage 110C (section 113): the room effect is +1.29, not +1.43; the finding stands. A “where there is room, p and f replace k and t” lead is not confirmed there.</p>
+<p><em>Report lines: 8468-8610</em></p>
+<h3 id="113-stage-110c-who-pays-for-p-and-f-where-there-is-room">113. Stage 110C: Who pays for p and f where there is room?</h3>
+<p><strong>Asked.</strong> Where p and f gain, do words with k or t, or words with no gallows, lose?</p>
+<p><strong>Method.</strong> Fit of word-class shares inside opening lines, each line held to itself, checked by four routes and the reviewer’s code.</p>
+<p><strong>Found.</strong> Where the line above has ended, k/t words fall by 0.11 of all words as p/f words rise by 0.19. Who pays is “not told apart”: k/t words pay 0.60 by the registered fit (0.17 to 0.89).</p>
+<p><strong>Standing.</strong> “In place of k and t” lead not confirmed; corrects Stage 109’s size; found Stage 109 wrongly said star pages have no word boxes.</p>
+<p><em>Report lines: 8611-8720</em></p>
+<h3 id="f1-stage-110-other-session-pixel-ink-above-a-word-and-the-tall-glyphs">F1. Stage 110 (other session): Pixel ink above a word and the tall glyphs</h3>
+<p><strong>Asked.</strong> Does physical ink above a word drive p/f, by replacing k/t (“displacement”) or adding to them?</p>
+<p><strong>Method.</strong> Scan-image ink clearance on 91 aligned pages, against planted ink worlds.</p>
+<p><strong>Found.</strong> Open ink raises p/f: language B rho_ink +1.102 [+0.628, +1.544], odds ratio 2.69; the room-effect ratio R_room 0.837 and R_all_room 1.247 read as mostly addition with about 16% displacement.</p>
+<p><strong>Standing.</strong> Labelled “Supported” by the write-up, with caveats (planted paragraph-only false alarm 3/40 above the 5% bar; a limit widened 1.12 to 1.15); the report (section 114) says the counts re-derive but the verdict set room words against ordinary lines.</p>
+<p><em>Report lines: voynich_stages_110_114.md 22-37</em></p>
+<h3 id="f2-stage-111-other-session-are-look-alike-letter-pairs-one-letter-written-two-ways">F2. Stage 111 (other session): Are look-alike letter pairs one letter written two ways?</h3>
+<p><strong>Asked.</strong> Do pairs such as k/t, p/f, ch/sh behave as free calligraphic variants?</p>
+<p><strong>Method.</strong> A frame-swap measure (W_swap) on Voynich pairs against 270 natural phoneme pairs from six languages (no false alarms), plus a p/f model tournament.</p>
+<p><strong>Found.</strong> k/t 0.952, p/f 1.173, ch/sh 0.906 read “free calligraphy”; d/y 0.510 and a/o 0.525 “conditioned”. A raw p-dropping model’s gain is a word-length artefact; two p/f models tie after length control.</p>
+<p><strong>Standing.</strong> Write-up says “Confirmed”; the report (section 114 table) says it “does not stand”: the measure gives the same verdict to p/t and r/m.</p>
+<p><em>Report lines: voynich_stages_110_114.md 38-55</em></p>
+<h3 id="f3-stage-112-other-session-page-leaning-verbose-ciphers">F3. Stage 112 (other session): Page-leaning verbose ciphers</h3>
+<p><strong>Asked.</strong> Could a cipher that spells each word out at length, leaning on page, produce the manuscript’s neighbour statistics?</p>
+<p><strong>Method.</strong> Echo and adjacent-information measures on the manuscript against writer nulls and planted ciphers.</p>
+<p><strong>Found.</strong> Unpadded verbose ciphers give at least 3 times the manuscript’s neighbour measure (+0.1234 minimum against +0.0416). Real language B (echo +4.40) exceeds the writer null’s +1.86, near a noisy-cipher boundary.</p>
+<p><strong>Standing.</strong> Write-up: “Excludes Unpadded Verbose Ciphers”. Not audited in section 114.</p>
+<p><em>Report lines: voynich_stages_110_114.md 56-71</em></p>
+<h3 id="f4-stage-113-other-session-writer-with-dispersion-and-mechanical-fixes">F4. Stage 113 (other session): Writer with dispersion and mechanical fixes</h3>
+<p><strong>Asked.</strong> Do page-spread fixes (D) and mechanical rules (M) bring the readable writer to the hand-built T3?</p>
+<p><strong>Method.</strong> 2x2 factorial, 20 books an arm, 49-measure card, page-variance ratio and a linear told-apart score, forward and swapped halves.</p>
+<p><strong>Found.</strong> W113_DM reaches 35/49 (33.05 forward, 34.15 swapped; T3 reference 38 and 40); page-variance ratio 0.57 to 0.75.</p>
+<p><strong>Standing.</strong> Registered bar (36/49, told-apart halved) a clear NO; YES on dispersion only. Not audited in section 114.</p>
+<p><em>Report lines: voynich_stages_110_114.md 72-91</em></p>
+<h3 id="f5-stage-114-other-session-label-network-resolution">F5. Stage 114 (other session): Label network resolution</h3>
+<p><strong>Asked.</strong> Does the zodiac/jar/bathing label tie survive an unseen ruler, slot-3 checks and exact-o matching?</p>
+<p><strong>Method.</strong> Planted-power gate, then slot splits and bathing-label tests against matched draws.</p>
+<p><strong>Found.</strong> Unseen “way ruler” power only 13/30 (43%) at weight 1.0, below the 80% gate; Z to N total +0.564 and P to N +0.457 stay above their rulers; jar-label slot 3 not unique over length-matched jar labels.</p>
+<p><strong>Standing.</strong> Write-up: unseen ruler “VOID / underpowered”, the (Z, P) to N tie “holds”. Not audited in section 114.</p>
+<p><em>Report lines: voynich_stages_110_114.md 92-108</em></p>
+<h3 id="f6-stage-115-other-session-strip-the-calligraphy">F6. Stage 115 (other session): Strip the calligraphy</h3>
+<p><strong>Asked.</strong> Does merging look-alike letter pairs sharpen word-to-word dependence, as it would in real prose?</p>
+<p><strong>Method.</strong> Merge the free pairs and compare dependence with 20 random merge maps, on writer-null books and planted split prose.</p>
+<p><strong>Found.</strong> Merging lowers the neighbour measure (language B +0.0421 to +0.0191, 0.0% against random merges); planted split prose reads 20/20.</p>
+<p><strong>Standing.</strong> Write-up: “NO_HIDDEN_PROSE_GRAMMAR”, noisy-cipher power void (11/20). Report (section 114): the merged-pair claim “does not stand”.</p>
+<p><em>Report lines: voynich_stages_115_117.md 22-34</em></p>
+<h3 id="f7-stage-116-other-session-hidden-twin-labels-and-zodiac-signs">F7. Stage 116 (other session): Hidden-twin labels and zodiac signs</h3>
+<p><strong>Asked.</strong> Do rare label words shared across sections unite as look-alike twins, and do they follow drawings?</p>
+<p><strong>Method.</strong> Rare-overlap counts against matched prose and 200 random merges; bathing nymph/tube and zodiac sign/ring splits.</p>
+<p><strong>Found.</strong> Z to N 9 rare overlaps (p 0.005), P to N 10 (p 0.005); after a code bug fix twin counts fall to 3 and 4 and do not beat random merges (p 0.0846, 0.0746). Zodiac sign uneven (p 0.0020 and 0.0040; Virgo and Sagittarius 0/59), ring flat.</p>
+<p><strong>Standing.</strong> Write-up: twin specificity “borderline”; report (section 114): shared words stand against prose, not against labels from elsewhere (zodiac p 0.43); uneven signs stand.</p>
+<p><em>Report lines: voynich_stages_115_117.md 35-60</em></p>
+<h3 id="f8-stage-117-other-session-where-language-bs-neighbour-echo-sits">F8. Stage 117 (other session): Where language B’s neighbour echo sits</h3>
+<p><strong>Asked.</strong> Is the echo between neighbouring words in function words, function-content pairs, or content-content?</p>
+<p><strong>Method.</strong> Split the echo into three kinds across slices and raw/merged alphabets, against size-matched writer nulls and planted worlds.</p>
+<p><strong>Found.</strong> Function-content coupling is above its null in all 8 slice-by-alphabet cells (language B all words +0.0991 against +0.0527); content-content is 5 to 10 times weaker than natural prose.</p>
+<p><strong>Standing.</strong> Write-up: “Template-Driven Syntax + Recipe Repeats”; noisy-cipher power only 2/20. Not audited in section 114.</p>
+<p><em>Report lines: voynich_stages_115_117.md 61-85</em></p>
+<h3 id="f9-stage-118-other-session-operator-stripped-content-stream">F9. Stage 118 (other session): Operator-stripped content stream</h3>
+<p><strong>Asked.</strong> After removing the 25 commonest words, does the remaining content stream look like a cipher or a language?</p>
+<p><strong>Method.</strong> Content-word dependence (lag 1 minus lag 3) against writer nulls, with planted ciphers and natural prose.</p>
+<p><strong>Found.</strong> Language A merged alphabet Z_CMI13 +3.33 above its gate; pooled language B +2.26; star pages -0.43. Planted word ciphers detected 18/20, syllable 17/20; 60-homophone letter ciphers only 6/20 (“void”).</p>
+<p><strong>Standing.</strong> Report (section 114): its planted 60-homophone cipher is not a clean cipher, so the “void” reading is questioned.</p>
+<p><em>Report lines: voynich_stages_118_121.md 19-36</em></p>
+<h3 id="f10-stage-119-other-session-zodiac-sign-split-and-folio-clustering">F10. Stage 119 (other session): Zodiac sign split and folio clustering</h3>
+<p><strong>Asked.</strong> Is the uneven sharing of rare label words across zodiac signs a word-shape artefact or folio-level indexing?</p>
+<p><strong>Method.</strong> Shape-matched draws (o-prefix by length class) and a bipartite concentration test on folios.</p>
+<p><strong>Found.</strong> Shape explains part of Z to P (p 0.0035 to 0.0755) but not Z to N (p 0.0050); the same signs lead both (rho +0.636); folio clustering null (p 0.5994, 0.6813).</p>
+<p><strong>Standing.</strong> Write-up verdict “half shape, half global vocabulary axis, zero folio indexing”. Report (section 114): uneven sign spread stands.</p>
+<p><em>Report lines: voynich_stages_118_121.md 37-50</em></p>
+<h3 id="f11-stage-120-other-session-the-operator-content-rule">F11. Stage 120 (other session): The operator-content rule</h3>
+<p><strong>Asked.</strong> What drives the function-word/content-word coupling: a rule, calligraphy or space-splits?</p>
+<p><strong>Method.</strong> Slot-level, k/t twin-polarity, direction and space-split tests against a calibrated null.</p>
+<p><strong>Found.</strong> 76.73% to 100% of the excess runs forward (operator to stem) in 7 of 8 tests; k/t twin harmony in biological language B (Z +2.62, p 0.0050); removing space-splits keeps 63.8% to 94.9% of the effect.</p>
+<p><strong>Standing.</strong> Write-up: forward grammatical governance, not accidental space-splits. Not audited in section 114.</p>
+<p><em>Report lines: voynich_stages_118_121.md 51-64</em></p>
+<h3 id="f12-stage-121-other-session-learning-half-writer-patches">F12. Stage 121 (other session): Learning-half writer patches</h3>
+<p><strong>Asked.</strong> Do recency copying (RC), line-first clitics (BC) and paragraph topic jitter (PM) fix the writer’s missed benchmarks, using learning pages only?</p>
+<p><strong>Method.</strong> 10 books an arm, 49-measure card on the 119 learning pages.</p>
+<p><strong>Found.</strong> Base 37/49; RC alone 39/49; all three 40/49 (variance ratio 0.951, equal to T3’s 40/49); 9 benchmarks still missed.</p>
+<p><strong>Standing.</strong> Report (section 114): gain is +1 to +3 on training pages; at full strength nothing shown on held-out pages; at tuned strength it carries over.</p>
+<p><em>Report lines: voynich_stages_118_121.md 65-80</em></p>
+<h3 id="114a-carbons-stages-110-to-121-after-audit">114a. Carbon’s Stages 110 to 121: After audit</h3>
+<p><strong>Asked.</strong> Which of Carbon’s Stages 110 to 121 claims stand after audit?</p>
+<p><strong>Method.</strong> Audits of each stage’s claim against the counts, as summarised in one table.</p>
+<p><strong>Found.</strong> 110 counts re-derive but its verdict set room words against ordinary lines; 111/115 pairs-as-one-letter does not stand; 116/119 stands against prose not labels from elsewhere (zodiac p 0.43); 118’s planted cipher not clean; 121 gain +1 to +3 on training pages. Stages 112, 113, 114, 117, 120 not audited.</p>
+<p><strong>Standing.</strong> Several claims shrank under audit.</p>
+<p><em>Report lines: 8734-8745</em></p>
+<h3 id="114b-stage-122-plant-pages">114b. Stage 122: Plant pages</h3>
+<p><strong>Asked.</strong> Is the plant pages’ signal in Carbon’s Stage 118 echo?</p>
+<p><strong>Method.</strong> Not itemised in the section; a count of neighbouring repeats against simulated books.</p>
+<p><strong>Found.</strong> A word stands straight after itself in 2.67% of neighbouring pairs against 1.05 to 2.19% in simulated books; tests that would split the signal could not see a planted signal of the reported strength.</p>
+<p><strong>Standing.</strong> First reading “the plant signal is echo” narrowed by the re-counts. Stage assignment inferred from the section’s text.</p>
+<p><em>Report lines: 8756-8759</em></p>
+<h3 id="114c-stage-123-grouping-words-by-neighbours">114c. Stage 123: Grouping words by neighbours</h3>
+<p><strong>Asked.</strong> Can grouping words by their neighbours see Carbon’s planted ciphers?</p>
+<p><strong>Method.</strong> Applied to plain language and Carbon’s planted ciphers; manuscript not scored.</p>
+<p><strong>Found.</strong> Sees plain language strongly; saw the planted ciphers 5 and 0 of 20.</p>
+<p><strong>Standing.</strong> Section says Carbon’s cipher generator was wrongly taken as a clean cipher (a fact it had wrong). Stage assignment inferred.</p>
+<p><em>Report lines: 8763, 8794</em></p>
+<h3 id="114d-stage-124-zodiac-ring-text">114d. Stage 124: Zodiac ring text</h3>
+<p><strong>Asked.</strong> Is the zodiac’s ring text running text, or a cycle or counter?</p>
+<p><strong>Method.</strong> Last-glyph to next-first-glyph dependence against prose and label lists; template periods 3, 4, 7, 12; rare words shared with pharma/bathing pages against matched words.</p>
+<p><strong>Found.</strong> 966 ring words read as running text (0.121 against 0.134 for matched prose, 0.00 for label lists); no repeating template; rare overlaps 27 against 24.3 and 12 against 13.8.</p>
+<p><strong>Standing.</strong> Findings of “Stages 124 and 132C” are listed together; the split between them is not stated. 28 lunar mansions not tested.</p>
+<p><em>Report lines: 8747-8754</em></p>
+<h3 id="114e-stage-125-writer-yardstick">114e. Stage 125: Writer yardstick</h3>
+<p><strong>Asked.</strong> How many books are needed to show a given gain in the writer’s score?</p>
+<p><strong>Method.</strong> Resolution check on the three scores.</p>
+<p><strong>Found.</strong> Measures matched of 49 cannot show a gain of two with fewer than 150 books a writer; mean miss needs 20; linear told-apart score needs 50.</p>
+<p><strong>Standing.</strong> “Stage 121’s gain does not reappear” first reading narrowed by re-count. Stage assignment inferred.</p>
+<p><em>Report lines: 8776, 8793</em></p>
+<h3 id="114f-stage-126c-a-cipher-solver">114f. Stage 126C: A cipher solver</h3>
+<p><strong>Asked.</strong> Can a solver with one letter per word type read planted ciphers?</p>
+<p><strong>Method.</strong> Annealed search with a four-letter language model on clean planted ciphers.</p>
+<p><strong>Found.</strong> Reads 10 and 20 words-a-letter ciphers perfectly for Latin and Italian, fails from 40 up, reads no Arabic, Hebrew or Hindi plain text; at 170 words a letter the key holds about as many bits as the text’s redundancy; no manuscript test followed.</p>
+<p><strong>Standing.</strong> A letter cipher with many stand-in words cannot be ruled in or out at this book’s size.</p>
+<p><em>Report lines: 8764-8765, 8804</em></p>
+<h3 id="114g-stages-127c-and-128c-writer-repairs">114g. Stages 127C and 128C: Writer repairs</h3>
+<p><strong>Asked.</strong> Which plain rules lift the simulated writer?</p>
+<p><strong>Method.</strong> The section lists the repairs together: R3, R4, R6 (rules on p/f, i and e words) and R5 (Carbon’s patches scaled 0.48, 0, 0.73), tuned on training pages.</p>
+<p><strong>Found.</strong> The unpatched writer misses words written once, rules of place, and echo; its pages are given away by words beginning or ending with i. The section does not give separate results for 127C and 128C.</p>
+<p><strong>Standing.</strong> 128C: a rule of reuse that broke the card and an exam table with no row for the outcome are listed as design faults.</p>
+<p><em>Report lines: 8774-8778, 8792</em></p>
+<h3 id="114h-stage-129c-held-out-exam-of-the-writer">114h. Stage 129C: Held-out exam of the writer</h3>
+<p><strong>Asked.</strong> Does the repaired writer match real pages it has not seen?</p>
+<p><strong>Method.</strong> 100 books a writer on 78 held-out pages, mean miss, measures matched of 49, two told-apart detectors.</p>
+<p><strong>Found.</strong> R5+R3+R4+R6 mean miss 0.579, 39 of 49, told apart 0.703 (linear) and 0.814 (Stage 92’s); unpatched 0.889, 34, 0.790, 0.850.</p>
+<p><strong>Standing.</strong> Re-counted with no mismatch; the held-out pages were examined twice in one day and tolerances use both halves of the book.</p>
+<p><em>Report lines: 8779-8788</em></p>
+<h3 id="114i-stage-130c-room-above-a-word-by-boxes">114i. Stage 130C: Room above a word, by boxes</h3>
+<p><strong>Asked.</strong> Does the character count agree with measured word boxes about room above a word?</p>
+<p><strong>Method.</strong> 1,057 words with measured boxes (18 star pages among them).</p>
+<p><strong>Found.</strong> Counting characters and boxes agree on 946 of 952 words; by the boxes p and f are up 128 in 1,000 with room and k and t down 165.</p>
+<p><strong>Standing.</strong> Corrects Stage 109’s claim that star pages have no boxes. Stage assignment inferred.</p>
+<p><em>Report lines: 8767-8769</em></p>
+<h3 id="114j-stage-131c-are-pf-words-dressed-kt-words">114j. Stage 131C: Are p/f words dressed k/t words?</h3>
+<p><strong>Asked.</strong> Is a p or f inside a word a k or t in another dress?</p>
+<p><strong>Method.</strong> For 600 opening-line words whose p or f is not the first glyph, put k or t back and check the result is an ordinary word; compare planted dressed words.</p>
+<p><strong>Found.</strong> 93 of 100 give an ordinary word; planted dressed words give 95.</p>
+<p><strong>Standing.</strong> First readings “four dressed words to one inserted” and “ch stands for e” narrowed by re-counts. Stage assignment inferred.</p>
+<p><em>Report lines: 8770, 8793</em></p>
+<h3 id="114k-stage-132c-zodiac-labels">114k. Stage 132C: Zodiac labels</h3>
+<p><strong>Asked.</strong> Do zodiac labels show grammar or one-letter steps between neighbours?</p>
+<p><strong>Method.</strong> 41 multi-word labels; 15 one-letter steps against 579 other label pairs.</p>
+<p><strong>Found.</strong> First word label-like (begins with o in 78%), later words text-like (16%); look-alike swaps 5 of 15 against 20% (p 0.17).</p>
+<p><strong>Standing.</strong> Listed jointly with Stage 124 in the section; split not stated.</p>
+<p><em>Report lines: 8752-8753</em></p>
+<h3 id="114l-stage-133c-k-against-t-between-neighbours">114l. Stage 133C: k against t between neighbours</h3>
+<p><strong>Asked.</strong> Does the choice of k or t follow the neighbouring word?</p>
+<p><strong>Method.</strong> Log-odds agreement by distance in a line, and agreement rates against the line’s own mix.</p>
+<p><strong>Found.</strong> +0.59 next to each other, +0.18 three or more apart; 61.3% against 60.5% predicted for neighbours, 57.0% against 60.9% far apart: mostly a drift along the line; previous choice worth 0.011 bits a word.</p>
+<p><strong>Standing.</strong> “The choice follows the word before” and “copying 9 times in 100” narrowed by re-counts. Stage assignment inferred.</p>
+<p><em>Report lines: 8772, 8793</em></p>
+<h3 id="114m-stage-134c-paragraph-opening-word">114m. Stage 134C: Paragraph opening word</h3>
+<p><strong>Asked.</strong> Is a paragraph’s opening word a dressed word?</p>
+<p><strong>Method.</strong> What follows the first glyph, against what follows an initial k or t elsewhere.</p>
+<p><strong>Found.</strong> Not dressed: what follows the first glyph is a whole ordinary word in 68% against 38%; remainders are longer, rarer, begin with o or ch three times in four.</p>
+<p><strong>Standing.</strong> “p and f do two jobs” and a share that rested on one pair of models narrowed by re-counts. Stage assignment inferred; k and t openings behave alike.</p>
+<p><em>Report lines: 8771, 8793</em></p>
+<h3 id="115a-stage-135c-writer-third-round">115a. Stage 135C: Writer, third round</h3>
+<p><strong>Asked.</strong> What gives the simulated writer away on unseen pages, and do two small rules help?</p>
+<p><strong>Method.</strong> Scout split of the training pages; rules R2 (y/d/s before a line’s first word) and R9 (tall glyph before a paragraph’s first word) on 50 saved books.</p>
+<p><strong>Found.</strong> Held-out told-apart score 0.703; the telling features are ones on which the two real halves differ (ch-initial words 17.8% against 13.9%). R9 lifts paragraphs opening with a tall glyph from 74% to 84%; mean miss -0.021.</p>
+<p><strong>Standing.</strong> Both rules pass the registered bar and “neither is a real step”; no exam run; one of its split checks failed by the author’s mis-specification.</p>
+<p><em>Report lines: 8873-8902</em></p>
+<h3 id="115b-stage-136c-pattern-in-the-choice-between-k-and-t">115b. Stage 136C: Pattern in the choice between k and t</h3>
+<p><strong>Asked.</strong> Is there pattern beyond a word’s own shape in the k-or-t choice?</p>
+<p><strong>Method.</strong> 11,283 single-k/t words; leftover correlations by distance against lines shuffled within page; fit with neighbours added.</p>
+<p><strong>Found.</strong> A slow drift (p 0.0005, correlations 0.129 neighbours down to near nought at four lines), 60% of it a trend down the page; no repeat at periods 3 to 12 (p 0.45); the choice holds 0.93 bits, shape takes about 0.08, surroundings 0.03.</p>
+<p><strong>Standing.</strong> Reading of neighbour effect corrected: gain at the registered setting “not shown”; recommended stopping testing for pattern.</p>
+<p><em>Report lines: 8817-8850</em></p>
+<h3 id="115c-stage-137c-are-rare-paragraph-openers-two-words-run-together">115c. Stage 137C: Are rare paragraph openers two words run together?</h3>
+<p><strong>Asked.</strong> Are the long rare words after a paragraph’s tall glyph two ordinary words written as one?</p>
+<p><strong>Method.</strong> Cut-into-two test on 256 openers against real joined pairs (61%) and matched rare words (23%).</p>
+<p><strong>Found.</strong> 32% (83 words) read as two; share behaving like joined pairs 0.25 (0.07 to 0.44), “partly, or not settled”.</p>
+<p><strong>Standing.</strong> The 0.25 is withdrawn (corrected 2026-12-01): matched also on beginning ol-, it is 0.17 (-0.06 to 0.35), not shown; see sections 115 and 117.</p>
+<p><em>Report lines: 8852-8871</em></p>
+<h3 id="116a-stage-138-section-tables-against-quire-tables-and-an-exam">116a. Stage 138: Section tables against quire tables, and an exam</h3>
+<p><strong>Asked.</strong> Does teaching the writer word tables by section beat tables by quire, and does it help on the 78 held-out pages?</p>
+<p><strong>Method.</strong> Alternating-sheet split (65 and 54 pages), six arms of 50 books, then a one-shot exam of W138 (100 books).</p>
+<p><strong>Found.</strong> Section tables beat quire tables (linear -0.038 [-0.062, -0.013]); on held-out pages linear detector falls 0.703 to 0.662, Stage 92’s 0.814 to 0.753, 39 of 49 matched; mean miss 0.592 against 0.579.</p>
+<p><strong>Standing.</strong> Review found the rare-word helper scarcely fired (gamma 0.0156); all held-out gain comes from section tables and R9.</p>
+<p><em>Report lines: 8930-8955</em></p>
+<h3 id="116b-stage-139-what-does-the-kt-drift-follow">116b. Stage 139: What does the k/t drift follow?</h3>
+<p><strong>Asked.</strong> Does the k-against-t drift follow scribe, position, booklet, ink, line spacing or sheet?</p>
+<p><strong>Method.</strong> Six checks on 11,283 words and 4,661 scan-aligned words on 88 pages, each against planted worlds.</p>
+<p><strong>Found.</strong> Ink darkness r -0.0059 (p 0.688), line spacing r -0.0271 (p 0.0755), booklet p 0.0555, sheet p 0.417: none shown; downward trend z +4.62 (p 0.0005) in scribes 1 and 3, partly Stage 108’s opening-line effect (ordinary lines p 0.025).</p>
+<p><strong>Standing.</strong> Scribe-within-section check void (0/20 planted); line-spacing raw p 0.020 withdrawn as a width artefact.</p>
+<p><em>Report lines: 8957-8971</em></p>
+<h3 id="116c-stage-140-paragraph-headers-and-twin-plant-drawings">116c. Stage 140: Paragraph headers and twin plant drawings</h3>
+<p><strong>Asked.</strong> Do rare paragraph openers behave like headings or plant names, and do repeated plant drawings share words?</p>
+<p><strong>Method.</strong> Seven tests against a 393-recipe Latin benchmark and planted worlds.</p>
+<p><strong>Found.</strong> Openers echo their own page 39.2% against 35.7% (p 0.098) where real recipe headings give p 0.0005; page-top openers 14.7% rarer (p 0.0170, suggestive); twin-plant label sharing 0.186 against 0.161 (p 0.250).</p>
+<p><strong>Standing.</strong> Mostly “not shown”; one suggestive result above the 7-test bar of 0.0071.</p>
+<p><em>Report lines: 8973-8988</em></p>
+<h3 id="117a-stage-141-do-the-commonest-words-steer-the-next-word">117a. Stage 141: Do the commonest words steer the next word?</h3>
+<p><strong>Asked.</strong> Do the commonest words steer the word after them (Carbon’s test, “no grammar between words”)?</p>
+<p><strong>Method.</strong> Re-count with separate code and an alternative within-line shuffle (+0.028 against Carbon’s +0.035).</p>
+<p><strong>Found.</strong> Counts re-derive exactly; the strict test keeps only 38% of the signal and Carbon’s planted checks caught a moderate effect 15 or 16 times in 20.</p>
+<p><strong>Standing.</strong> Narrowed to “none detected beyond a page’s habits and edge matching”; side result on ciphers unverified.</p>
+<p><em>Report lines: 9014-9022</em></p>
+<h3 id="117b-stage-142-are-rare-paragraph-openers-two-words-run-together">117b. Stage 142: Are rare paragraph openers two words run together?</h3>
+<p><strong>Asked.</strong> The same question as Stage 137C, from Carbon.</p>
+<p><strong>Method.</strong> Review under two other comparison-word matchings.</p>
+<p><strong>Found.</strong> Share behaving like joined pairs -0.02 (-0.26 to 0.18) and -0.04 (-0.23 to 0.13); ol- is itself a common word, so rare ol- words cut into two 64% of the time.</p>
+<p><strong>Standing.</strong> Counts stand; Carbon’s explanation not proven; withdraws Claude’s own Stage 137C figure.</p>
+<p><em>Report lines: 9024-9031</em></p>
+<h3 id="117c-stage-143-loose-sheets-or-bound-booklets">117c. Stage 143: Loose sheets or bound booklets?</h3>
+<p><strong>Asked.</strong> Does the folded sheet, or an every-page-starts-afresh rule, explain page-to-page likeness?</p>
+<p><strong>Method.</strong> Review of Carbon’s shuffle (p 0.008) and the cruder quire shuffle (p 0.026), plus a pooled page-turn carry-over.</p>
+<p><strong>Found.</strong> Folded-sheet lead rests largely on Quire 20 (without it p 0.07 to 0.10); pooled carry-over across 169 page turns +0.080 (p 0.014), seen after the fact.</p>
+<p><strong>Standing.</strong> Softened twice: folded-sheet “suggestive”; “every page starts afresh” too strong.</p>
+<p><em>Report lines: 9033-9041</em></p>
+<h3 id="118-stage-144c-does-a-paragraph-run-over-a-page-break">118. Stage 144C: Does a paragraph run over a page break?</h3>
+<p><strong>Asked.</strong> Does a paragraph continue across a page break, or does each page end where a paragraph ends?</p>
+<p><strong>Method.</strong> Short and full last lines and whether the next page opens, on 172 pages and 152 turns, against UNIT, FILL and RUN planted worlds.</p>
+<p><strong>Found.</strong> 76% of pages (130 of 172) end on a short line, as paragraph ends do (70%); run-over share 0.01 (-0.03 to 0.05); planted run-ons at 1 turn in 10 seen 16 of 20.</p>
+<p><strong>Standing.</strong> No run-over shown; the recipes quire reads “in between” by the author’s rule; the bathing-quire lead (p 0.10) is not a finding.</p>
+<p><em>Report lines: 9057-9146</em></p>
+<h3 id="119-stage-145c-is-a-pages-text-fitted-to-the-page">119. Stage 145C: Is a page’s text fitted to the page?</h3>
+<p><strong>Asked.</strong> Is text squeezed, cut short or lengthened to fit its page?</p>
+<p><strong>Method.</strong> Line spacing at page feet on 30 pages and paragraph lengths on 37 pages (350 paragraphs) in the recipes and bathing quires.</p>
+<p><strong>Found.</strong> No squeeze at the foot (feet 1.03 times the six above); the first paragraph is 1.34 times the middle ones (p 0.002); the last paragraph is not shorter (p 0.96) but longer too.</p>
+<p><strong>Standing.</strong> First-paragraph effect is the one registered finding; long last paragraph a lead (p 0.01 to 0.20); cutting to fit every page ruled out in the planted form.</p>
+<p><em>Report lines: 9147-9259</em></p>
+<h3 id="120-stage-146c-do-two-neighbours-together-fix-a-word">120. Stage 146C: Do two neighbours together fix a word?</h3>
+<p><strong>Asked.</strong> Does an exact rule on two neighbours together (like Book of Soyga’s tables) fix a word’s opening, ending or tall glyph?</p>
+<p><strong>Method.</strong> 19 tests on 29,061 words in five settings, cross-fitted, against 1,000 chance draws and planted rules.</p>
+<p><strong>Found.</strong> 15 of 17 registered tests “not shown” (p 0.16 to 0.95); two neighbours together guess no better than the two added (ending 41 in 100 either way). The one signal (tall glyphs in three words running, p 0.001) vanishes without paragraph-first lines (p 0.55).</p>
+<p><strong>Standing.</strong> Maker F (two-neighbour formula) struck for rules constant through the book; blind to page-varying or whole-word rules.</p>
+<p><em>Report lines: 9260-9368</em></p>
+<h3 id="121-stage-147c-how-text-was-made-by-rule-or-hidden-in-the-century">121. Stage 147C: How text was made by rule or hidden in the century</h3>
+<p><strong>Asked.</strong> Does the period’s known practice make text the way this text is made?</p>
+<p><strong>Method.</strong> A reading stage (nothing counted): two workers’ notes with sources, five claims checked by the author.</p>
+<p><strong>Found.</strong> No known practice matches; the Book of Soyga tables and geomancy are made by two inputs together; Fontana (about 1430) wrote a plain sign-for-letter cipher; Hermes (2022) claims Trithemius-style made-up words give similar text.</p>
+<p><strong>Standing.</strong> No new maker; some entries rest on summaries (several sources closed to workers); three marks left unsettled.</p>
+<p><em>Report lines: 9369-9441</em></p>
+<h3 id="122-stage-148c-does-a-learner-keep-gaining-as-it-reads-more">122. Stage 148C: Does a learner keep gaining as it reads more?</h3>
+<p><strong>Asked.</strong> Does knowing whole words beat knowing two-glyph spelling habits as more of the book is read?</p>
+<p><strong>Method.</strong> Learning curves at five amounts read (1/16 to all), on the manuscript, 14 generator books, three other makers, Latin, Dante and Culpeper.</p>
+<p><strong>Found.</strong> Spelling stays ahead at every size: whole words worth -0.50 bits a word at full size (-1.05 at 1/16), against +1.73 (Dante), +3.70 (Culpeper), +4.12 (Latin). The generator gives the curve but misses its level by 0.11 (-0.613).</p>
+<p><strong>Standing.</strong> Misfit first labelled “a stock of words”; the review shows it is one step of spelling (a third glyph), so the label was wrong.</p>
+<p><em>Report lines: 9442-9549</em></p>
+<h3 id="123-stage-149c-generator-repaired-with-a-three-glyph-spelling-table">123. Stage 149C: Generator repaired with a three-glyph spelling table</h3>
+<p><strong>Asked.</strong> Does giving the generator a three-glyph spelling table close its learning-curve miss?</p>
+<p><strong>Method.</strong> One weight fitted on fit pages (5.7), 14 books against the manuscript, with an inner/edge-word split added after the run.</p>
+<p><strong>Found.</strong> Level -0.521 against the manuscript’s -0.500 (as built -0.613), “gives”; but inner words -0.41 against -0.26 and edge words -0.69 against -0.87: two opposite misses that cancel.</p>
+<p><strong>Standing.</strong> Row 13 “half repaired” (gives on the whole book, misses by place); the inner/edge split is a lead.</p>
+<p><em>Report lines: 9550-9643</em></p>
+<h3 id="124-stage-150c-which-ciphers-of-a-real-text-give-the-learning-curve">124. Stage 150C: Which ciphers of a real text give the learning curve?</h3>
+<p><strong>Asked.</strong> Does any workable-by-hand cipher of real Latin, Italian or English reproduce the manuscript’s learning curve?</p>
+<p><strong>Method.</strong> 18,000 ciphers searched, 24 nearest read on nine figures (edge words left out), with twins as controls.</p>
+<p><strong>Found.</strong> All 24 read “cannot”: the nearest miss one figure (new-word share 16.2% to 18.4% against 12.9%). Near ciphers carry 1.5 to 2.25 letters a word (about 9,000 words of Latin over the book).</p>
+<p><strong>Standing.</strong> The kind is “bounded”, not struck; one cipher just outside the family passes thinly (on a text with a repeated section); author’s number for a wordy-cipher message 15% to about 10%.</p>
+<p><em>Report lines: 9644-9731</em></p>
+<h3 id="125-stage-151c-the-cipher-idea-between-words">125. Stage 151C: The cipher idea between words</h3>
+<p><strong>Asked.</strong> How much does the end of a word tell about the next word, and does the generator or a cipher give it?</p>
+<p><strong>Method.</strong> Neighbour-tie measure on the manuscript, generator and cipher books, with a reviewer’s follow-up.</p>
+<p><strong>Found.</strong> Inside a line the tie is 0.19 bits (nothing across a line break); over half comes from y then q (without it 0.09). The generator gives 0.19; no cipher gives both curve and tie.</p>
+<p><strong>Standing.</strong> Corrected by Section 126: “homophones bring a cipher’s tie down to the manuscript’s size” is withdrawn; “the generator gives the size” holds at the last glyph only. Message number 10% to about 7%.</p>
+<p><em>Report lines: 9732-9852</em></p>
+<h3 id="126-stage-152c-the-tie-by-part-of-the-book-and-its-floor">126. Stage 152C: The tie by part of the book, and its floor</h3>
+<p><strong>Asked.</strong> Does the generator follow the tie in each part of the book and at longer reach?</p>
+<p><strong>Method.</strong> Tie from the last one to six symbols of the word before, by language, with a floor added for the measure.</p>
+<p><strong>Found.</strong> From the last glyph the generator matches (whole 0.19 against 0.19; A 0.10 against 0.11; B 0.24 against 0.23); from two glyphs the manuscript’s is 0.27 against 0.21, and in language A it doubles (0.11 to 0.23) where the generator’s stays put.</p>
+<p><strong>Standing.</strong> Corrects section 125. Row 14 restated by reach; ciphers miss at every reach.</p>
+<p><em>Report lines: 9853-9949</em></p>
+<h3 id="127-stage-153c-a-rule-reading-two-glyphs-of-the-word-before">127. Stage 153C: A rule reading two glyphs of the word before</h3>
+<p><strong>Asked.</strong> Does a two-glyph table repair the generator’s tie at longer reach?</p>
+<p><strong>Method.</strong> Weight matched on fit pages, plus a split of the manuscript’s step by place in the next word.</p>
+<p><strong>Found.</strong> Repair failed as registered (no weight matched). A plain two-glyph table gives 0.25 against the manuscript’s 0.27, but the manuscript’s extra tie is about half at the first glyph and 42% at the second, where the table puts all at the first (second glyph 0.033 against about 0.007).</p>
+<p><strong>Standing.</strong> No repaired maker; the first-glyph rule later done in Stage 156C.</p>
+<p><em>Report lines: 9950-10035</em></p>
+<h3 id="128-stage-154c-a-rule-for-the-next-words-second-glyph">128. Stage 154C: A rule for the next word’s second glyph</h3>
+<p><strong>Asked.</strong> Can a rule from the last glyph of the word before set the next word’s second glyph?</p>
+<p><strong>Method.</strong> Held-out estimate on fit pages, then two weights (nearly plain and gentle) in made books.</p>
+<p><strong>Found.</strong> First step passed (0.017 bits a word); a nearly plain table gives 0.038 against the manuscript’s 0.034, but the weights disagree by over 200 times and the gain lands in the wrong kind of word.</p>
+<p><strong>Standing.</strong> Corrected by Section 129: the 0.017 was counted in single characters (0.009 in the measure’s glyphs), and the “adds almost nothing” statement rested on too few books. Not entered on the board.</p>
+<p><em>Report lines: 10036-10129</em></p>
+<h3 id="129-stage-155c-the-second-glyph-rule-in-the-measures-own-glyphs">129. Stage 155C: The second-glyph rule in the measure’s own glyphs</h3>
+<p><strong>Asked.</strong> What does the second-glyph rule do at an honest weight, in the measure’s own glyphs?</p>
+<p><strong>Method.</strong> First check on fit pages (stopped the registered stage), then 14 books built anyway at the owner’s request.</p>
+<p><strong>Found.</strong> First check 0.0094 against a bar of 0.010; books read 0.017 against the manuscript’s 0.034 and the generator’s 0.010, closing 32% of what is missing (error 9%).</p>
+<p><strong>Standing.</strong> “Leans” on the whole book, language A stays short; no maker added; the first-glyph gap remains.</p>
+<p><em>Report lines: 10130-10222</em></p>
+<h3 id="130-stage-156c-the-first-glyph-rule-at-an-honest-weight">130. Stage 156C: The first-glyph rule at an honest weight</h3>
+<p><strong>Asked.</strong> What does a two-character-ending rule do at the next word’s first glyph at the weight unseen pages support?</p>
+<p><strong>Method.</strong> First check (gain 4.3 times its error at weight 16), then 14 books, the reviewer’s recount.</p>
+<p><strong>Found.</strong> Books read 0.016 against the manuscript’s 0.042 and the generator’s 0.008, closing 25% (error 6%); total tie from two glyphs 0.214 against 0.273; language A unchanged (0.107 against 0.228).</p>
+<p><strong>Standing.</strong> Registered outcome “part-way”; no maker added; the largest case (q after y) outside its reach.</p>
+<p><em>Report lines: 10223-10310</em></p>
+<h3 id="131-stage-157c-both-honest-rules-at-once">131. Stage 157C: Both honest rules at once</h3>
+<p><strong>Asked.</strong> Do the first- and second-glyph rules together close more of the gap?</p>
+<p><strong>Method.</strong> 14 books with both rules (28 with a control), nothing refitted, reviewer’s recount.</p>
+<p><strong>Found.</strong> The gains add: 32% closed (error 6%); total tie 0.227 against generator 0.210 and manuscript 0.273; first glyph 0.016, second 0.020; language A two-glyph total 0.128 against 0.228.</p>
+<p><strong>Standing.</strong> “Part-way, and the gains add”; no maker added; one condition sits on its line (run just inside, reviewer just past); earlier “word for word” claims held for only four seeds in fourteen.</p>
+<p><em>Report lines: 10311-10436</em></p>
+<h3 id="132-stage-158c-the-choice-of-q-read-on-two-characters">132. Stage 158C: The choice of q read on two characters</h3>
+<p><strong>Asked.</strong> Can a rule on the last two characters of the word before set the choice of q?</p>
+<p><strong>Method.</strong> First check on unseen pages, plus a second word-blind count against a stricter line of 2.5, counted by builder and reviewer.</p>
+<p><strong>Found.</strong> Gain 1.94 times its error (second count 2.33): no honest weight, so no books; a real effect of about 0.001 to 0.002 bits a word, nearly all in language B, against a 0.026 shortfall.</p>
+<p><strong>Standing.</strong> No maker added; the open q item closed.</p>
+<p><em>Report lines: 10437-10521</em></p>
+<h3 id="133-stage-159c-could-a-person-have-worked-the-generator-by-hand">133. Stage 159C: Could a person have worked the generator by hand?</h3>
+<p><strong>Asked.</strong> Could a scribe have worked the generator by hand, and can it be cut to a sheet of cells?</p>
+<p><strong>Method.</strong> A census of its tables, then books on four sheet sizes (3,200, 1,600, 800, 400 cells a language) scored on three marks.</p>
+<p><strong>Found.</strong> It holds 13,831 chances (35 sheets of 400 cells) and spells 379 words to write one; at 1,600 cells and below spelling no longer stays ahead of memory, and different words fall to 3,880, 3,049, 2,642, 1,558 against the manuscript’s 6,096. The full generator’s rare-words mark reads 0.066 against 0.072.</p>
+<p><strong>Standing.</strong> As built, a description of the manuscript’s habits, not a desk device; only one cut tested; proposed message numbers unchanged (78, 7, 5, 10; the owner’s to decide).</p>
+<p><em>Report lines: 10522-10660</em></p>
+
+</article>
+</main>
+<footer class="site-footer">
+<p>The Voynich text, tested &middot; Draft 1 &middot; 7 December 2026</p>
+</footer>
+</body>
+</html>

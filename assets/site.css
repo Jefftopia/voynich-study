@@ -1,0 +1,451 @@
+/* Site stylesheet. System fonts only; no imports, no external URLs. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #fdfcf9;
+  --fg: #1d1b18;
+  --muted: #5a554c;
+  --link: #1b4f8f;
+  --rule: #cdc6b8;
+  --note-bg: #f2eee4;
+  --note-edge: #8a6d2f;
+  --card: #ffffff;
+  --focus: #0b57d0;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --measure: 34.8rem;   /* about 70 characters of the serif stack */
+  --wide: 51.75rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191c;
+    --fg: #e8e4dc;
+    --muted: #a9a498;
+    --link: #93bbef;
+    --rule: #3b3e43;
+    --note-bg: #21252b;
+    --note-edge: #c9a85c;
+    --focus: #8ab4f8;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  overflow-wrap: break-word;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  font: 600 1rem var(--sans);
+  text-decoration: none;
+}
+.skip:focus { top: 0.5rem; }
+
+/* ---- site header and footer -------------------------------------------- */
+
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+.bar {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+.site-title {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  color: var(--fg);
+  text-decoration: none;
+}
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.8rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.site-header nav a:hover { color: var(--fg); }
+.site-header nav a[aria-current="page"] {
+  color: var(--fg);
+  font-weight: 600;
+  border-bottom-color: var(--fg);
+}
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding: 1.25rem 1rem 2.5rem;
+  font: 0.85rem/1.5 var(--sans);
+  color: var(--muted);
+  text-align: center;
+}
+.site-footer p { margin: 0; }
+
+/* ---- article column ------------------------------------------------------ */
+
+.article {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3.5rem;
+}
+.article > * {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.article > figure { max-width: var(--wide); }
+
+.article-head {
+  margin-top: 1.25rem;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+.article-head h1 {
+  margin: 0 0 0.6rem;
+  font-size: 2.05rem;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  hyphens: manual;
+}
+.subtitle {
+  margin: 0 0 1.1rem;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  font-style: italic;
+  text-wrap: balance;
+  hyphens: manual;
+}
+.byline, .dateline {
+  margin: 0;
+  font: 0.95rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.article-head p { text-indent: 0; }
+.byline { margin-top: 0.9rem; }
+.byline .author { color: var(--fg); font-weight: 600; }
+.dateline { margin-top: 0.25rem; font-variant-numeric: lining-nums; }
+
+.pdf-link { margin: 1.25rem 0 0; }
+.pdf-link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1.5px solid var(--link);
+  border-radius: 4px;
+  font: 600 0.95rem var(--sans);
+  text-decoration: none;
+}
+.pdf-link a:hover { background: var(--note-bg); }
+
+/* ---- note boxes ---------------------------------------------------------- */
+
+.note {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--note-bg);
+  border-left: 3px solid var(--note-edge);
+  border-radius: 0 3px 3px 0;
+  font: 0.92rem/1.5 var(--sans);
+  text-align: left;
+  hyphens: manual;
+}
+.note > :first-child { margin-top: 0; }
+.note > :last-child { margin-bottom: 0; }
+.note p { margin: 0; text-indent: 0 !important; }
+.note p + p { margin-top: 0.5em; }
+.note.status { margin-bottom: 0; }
+.article-head .note.status { margin-top: 1.5rem; }
+
+/* ---- contents ------------------------------------------------------------ */
+
+.toc {
+  margin-top: 0;
+  margin-bottom: 2.25rem;
+  padding: 0.9rem 1.1rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font: 0.92rem/1.4 var(--sans);
+}
+.toc-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.toc ol { margin: 0; padding-left: 1.2rem; }
+.toc ol ol { margin: 0.1rem 0 0.3rem; list-style: circle; }
+.toc li { margin: 0.2rem 0; }
+.toc a { color: var(--fg); text-decoration-color: var(--rule); }
+.toc a:hover { color: var(--link); }
+
+/* ---- headings ------------------------------------------------------------ */
+
+h1, h2, h3, h4 { text-wrap: balance; break-after: avoid; hyphens: manual; }
+h2, h3, h4 { scroll-margin-top: 1rem; }
+
+h2 {
+  margin-top: 2.6rem;
+  margin-bottom: 0.7rem;
+  font: 650 1.32rem/1.25 var(--sans);
+  letter-spacing: 0.002em;
+}
+h3 {
+  margin-top: 1.9rem;
+  margin-bottom: 0.45rem;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  font-weight: 600;
+  font-style: italic;
+}
+h4 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.35rem;
+  font: 650 0.78rem/1.3 var(--sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* ---- running text -------------------------------------------------------- */
+
+p { margin: 0; text-wrap: pretty; orphans: 3; widows: 3; }
+p + p { text-indent: 1.5em; }
+li p + p { text-indent: 0; margin-top: 0.45em; }
+strong { font-weight: 650; }
+
+sub, sup {
+  font-size: 0.72em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup { top: -0.42em; }
+sub { top: 0.25em; }
+
+ul, ol { margin-top: 0.85rem; margin-bottom: 0.85rem; padding-left: 1.5em; }
+li { margin: 0.25em 0; }
+li > ul, li > ol { margin-top: 0.25em; margin-bottom: 0.25em; }
+
+blockquote {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+  color: var(--muted);
+}
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.2rem auto; }
+
+code, pre, kbd {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  hyphens: none;
+}
+pre {
+  margin: 1rem auto;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  background: var(--note-bg);
+  border-radius: 3px;
+  line-height: 1.45;
+}
+:not(pre) > code { padding: 0.05em 0.3em; background: var(--note-bg); border-radius: 3px; }
+
+a.cite, a.xref { text-decoration: none; }
+a.cite:hover, a.xref:hover { text-decoration: underline; }
+
+.abstract {
+  padding: 0.25rem 0 0.5rem;
+  font-size: 1.02rem;
+}
+.abstract h2 {
+  margin-top: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- figures ------------------------------------------------------------- */
+
+figure { margin: 2rem auto; }
+figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  padding: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+figcaption {
+  font: 0.88rem/1.45 var(--sans);
+  hyphens: manual;
+}
+figure:not(.table) figcaption { margin: 0.65rem auto 0; max-width: var(--measure); }
+figure.table { break-inside: auto; }
+figure.table figcaption { margin: 0 auto 0.55rem; max-width: var(--measure); }
+
+/* ---- tables, booktabs manner -------------------------------------------- */
+
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+table {
+  width: 100%;
+  min-width: calc(var(--cols, 3) * 5.6rem);
+  border-collapse: collapse;
+  border-top: 2px solid var(--fg);
+  border-bottom: 2px solid var(--fg);
+  font: 0.84rem/1.4 var(--sans);
+  font-variant-numeric: lining-nums tabular-nums;
+  hyphens: manual;
+}
+th, td { padding: 0.38rem 0.75rem; vertical-align: top; text-align: left; }
+th {
+  font-weight: 650;
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--fg);
+}
+th:first-child, td:first-child { padding-left: 0.25rem; }
+th:last-child, td:last-child { padding-right: 0.25rem; }
+tbody tr:last-child td { padding-bottom: 0.5rem; }
+
+/* ---- references ---------------------------------------------------------- */
+
+ol.references {
+  max-width: var(--measure);
+  padding-left: 2.1em;
+  font-size: 0.93rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  hyphens: manual;
+}
+ol.references li { margin: 0.45em 0; padding-left: 0.2em; scroll-margin-top: 1rem; }
+ol.references li:target { background: var(--note-bg); }
+
+/* ---- phones ---------------------------------------------------------------- */
+
+@media (max-width: 40em) {
+  body { font-size: 1.0625rem; }
+  .article { padding: 1rem 0.9rem 2.5rem; }
+  .bar { padding: 0 0.5rem 0 0.9rem; }
+  .article-head h1 { font-size: 1.65rem; }
+  .subtitle { font-size: 1.08rem; }
+  h2 { font-size: 1.2rem; margin-top: 2.2rem; }
+  .toc a { display: inline-block; padding: 0.15rem 0; }
+}
+
+/* ---- print: US Letter ------------------------------------------------------ */
+
+@page {
+  size: 8.5in 11in;
+  margin: 22mm 22mm 24mm;
+  @bottom-center {
+    content: counter(page);
+    font: 9pt Helvetica, Arial, sans-serif;
+    color: #444;
+  }
+}
+
+@media print {
+  :root {
+    --bg: #fff; --fg: #000; --muted: #333; --link: #000; --rule: #999;
+    --note-bg: #f0f0f0; --note-edge: #555; --card: #fff;
+    --measure: 33rem; --wide: 100%;
+  }
+  html { font-size: 10.5pt; }
+  body { background: #fff; font-size: 1rem; line-height: 1.42; hyphens: auto; }
+  .skip, .site-header, .toc, .pdf-link { display: none !important; }
+  .article { max-width: none; padding: 0; }
+  .article-head { margin-top: 0; margin-bottom: 1.4rem; padding-bottom: 1rem; }
+  .article-head h1 { font-size: 1.9rem; }
+  .note { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  h2 { margin-top: 1.9rem; font-size: 1.2rem; }
+  h3 { margin-top: 1.4rem; }
+  h1, h2, h3, h4, figcaption { break-after: avoid; page-break-after: avoid; }
+  figure, .note, pre, blockquote { break-inside: avoid; page-break-inside: avoid; }
+  figure.table { break-inside: auto; }
+  figure.table figcaption { break-after: avoid; }
+  figure.table figcaption { break-inside: avoid; page-break-inside: avoid; }
+  /* a table of eight rows or fewer stays on one page with its caption */
+  figure.table:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; page-break-inside: avoid; }
+  figure img { max-height: 8.2in; width: auto; max-width: 100%; border-color: #ccc; }
+  figure { margin-top: 1.4rem; margin-bottom: 1.4rem; }
+  .table-wrap { overflow: visible; }
+  table { min-width: 0; font-size: 0.78rem; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  ol.references { font-size: 0.88rem; }
+  ol.references li { break-inside: avoid; }
+  .site-footer { margin-top: 2rem; padding: 0.6rem 0 0; font-size: 0.75rem; text-align: left; }
+}
